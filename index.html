@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tallinn Sprint — Norrsken Evolve</title>
+<style>
+  :root{
+    --ink:#000000;
+    --paper:#FFFFFF;
+    --rule:#DFDFDF;
+    --mute:#8E9094;
+    --live:#0433FF;
+    --gutter:24px;
+    --stack:'Helvetica Neue',Helvetica,Arial,'Inter',sans-serif;
+    --mono:'SFMono-Regular',ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:var(--stack);font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.35;
+  }
+  .wrap{max-width:1360px;margin:0 auto;padding:0 var(--gutter)}
+
+  /* ---------- masthead ---------- */
+  .masthead{display:flex;gap:32px;align-items:baseline;padding:20px 0 0;font-size:13px;letter-spacing:.01em}
+  .mark{font-weight:700;white-space:nowrap}
+  .mark small{display:block;font-weight:400;font-size:11px;letter-spacing:.02em}
+  .masthead .sect{color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 32px;border-bottom:1px solid var(--ink)}
+  .hero h1{
+    font-weight:700;line-height:.86;letter-spacing:-.035em;
+    font-size:clamp(56px,15.5vw,220px);text-transform:uppercase;
+  }
+  .hero .dates{
+    margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 28px;
+    font-size:clamp(15px,2.2vw,22px);font-weight:500;
+  }
+  .hero .dates span{color:var(--mute);font-weight:400}
+  .hero .lede{margin-top:28px;max-width:52ch;font-size:16px;line-height:1.5}
+
+  /* ---------- day rail ---------- */
+  .rail{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--ink)}
+  .rail-inner{display:flex;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .rail-inner::-webkit-scrollbar{display:none}
+  .day-btn{
+    flex:1 0 auto;min-width:74px;background:none;border:0;border-right:1px solid var(--rule);
+    font-family:var(--stack);color:var(--ink);cursor:pointer;
+    padding:10px 8px 12px;text-align:left;transition:background .15s,color .15s;
+  }
+  .day-btn:last-child{border-right:0}
+  .day-btn .dow{display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+  .day-btn .num{display:block;font-size:clamp(26px,4.2vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1}
+  .day-btn:hover{background:#F2F2F2}
+  .day-btn[aria-current="true"]{background:var(--ink);color:var(--paper)}
+  .day-btn[aria-current="true"] .dow{color:var(--paper)}
+  .day-btn:focus-visible{outline:3px solid var(--live);outline-offset:-3px}
+
+  /* ---------- day sections ---------- */
+  .day{padding:52px 0 8px;border-bottom:1px solid var(--rule);scroll-margin-top:78px}
+  .day-head{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:28px}
+  .day-head h2{font-size:clamp(30px,5vw,58px);font-weight:700;letter-spacing:-.03em;line-height:1;text-transform:uppercase}
+  .day-head .theme{font-size:15px;color:var(--mute);max-width:60ch}
+  .today-tag{
+    display:inline-block;background:var(--live);color:#fff;font-size:10px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;vertical-align:middle;margin-left:10px;
+  }
+
+  .session{
+    display:grid;grid-template-columns:88px 1fr;gap:4px 20px;
+    padding:16px 0;border-top:1px solid var(--rule);
+  }
+  .session:first-of-type{border-top:1px solid var(--ink)}
+  .session .time{font-family:var(--mono);font-size:13px;letter-spacing:-.02em;padding-top:3px;white-space:nowrap}
+  .session .title{font-size:18px;font-weight:500;letter-spacing:-.01em}
+  .session .meta{grid-column:2;font-size:13px;color:var(--mute);margin-top:3px}
+  .session .meta b{font-weight:500;color:var(--ink)}
+  .session.anchor .title{font-weight:700}
+  .session.soft .title{font-weight:400;color:var(--mute)}
+
+  /* ---------- info ---------- */
+  .info{padding:56px 0 8px}
+  .info h2{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-bottom:24px}
+  .info-grid{display:grid;grid-template-columns:1fr;gap:28px}
+  .card{border-top:1px solid var(--ink);padding-top:12px}
+  .card h3{font-size:15px;font-weight:700;margin-bottom:6px}
+  .card p{font-size:14px;color:#333;max-width:44ch}
+  .card a{color:var(--live);text-decoration:none;border-bottom:1px solid currentColor}
+  .card a:hover{background:var(--live);color:#fff}
+
+  footer{padding:64px 0 48px;border-top:1px solid var(--ink);margin-top:56px}
+  footer .big{font-size:clamp(26px,6vw,64px);font-weight:700;letter-spacing:-.035em;line-height:.95;text-transform:uppercase}
+  footer .small{margin-top:20px;font-size:12px;color:var(--mute)}
+
+  @media (min-width:760px){
+    :root{--gutter:40px}
+    .day-head{grid-template-columns:minmax(240px,1fr) 2fr;align-items:baseline;gap:24px}
+    .session{grid-template-columns:110px minmax(0,1.6fr) minmax(0,1fr);gap:0 28px;align-items:baseline}
+    .session .meta{grid-column:3;margin-top:0;text-align:left}
+    .info-grid{grid-template-columns:repeat(3,1fr);gap:36px}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="mark">&lt;norrsken&gt;<small>Evolve</small></div>
+    <div class="sect">Sprint / Tallinn</div>
+  </header>
+
+  <section class="hero">
+    <h1>Tallinn<br>Sprint</h1>
+    <div class="dates">
+      <div>18–25 September 2026</div>
+      <div><span>Tallinn, Estonia</span></div>
+      <div><span>Norrsken Evolve cohort</span></div>
+    </div>
+    <p class="lede">Eight days in one room with the people building what Europe needs next. Everything you need for the week is on this page — where to be, when, and who you're with.</p>
+  </section>
+</div>
+
+<nav class="rail" aria-label="Jump to day">
+  <div class="wrap"><div class="rail-inner" id="rail"></div></div>
+</nav>
+
+<main class="wrap" id="days"></main>
+
+<div class="wrap">
+  <section class="info">
+    <h2>Practical</h2>
+    <div class="info-grid">
+      <div class="card">
+        <h3>Where we're based</h3>
+        <p>Add the venue name and address here. Include the room you're in and how to get through the front desk.</p>
+      </div>
+      <div class="card">
+        <h3>Getting around</h3>
+        <p>Airport to city centre, tram lines, and whether taxis are covered. Add the Bolt/Uber note if relevant.</p>
+      </div>
+      <div class="card">
+        <h3>Who to call</h3>
+        <p>Add the on-the-ground contact and a phone number. <a href="mailto:hello@example.com">Email the team</a></p>
+      </div>
+      <div class="card">
+        <h3>What to bring</h3>
+        <p>Laptop, charger, current deck, anything specific each session needs.</p>
+      </div>
+      <div class="card">
+        <h3>Wifi &amp; docs</h3>
+        <p>Network name, password, and a link to the shared drive with session materials.</p>
+      </div>
+      <div class="card">
+        <h3>Dress &amp; weather</h3>
+        <p>September in Tallinn runs 8–15°C. Bring a jacket. Dress is whatever you'd wear to build in.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="big">Be part of<br>the solution.</div>
+    <div class="small">Norrsken Evolve · Internal cohort page · Not for circulation outside the cohort</div>
+  </footer>
+</div>
+
+<script>
+/* ---------------------------------------------------------------
+   EDIT BELOW. One object per day. type: "anchor" = key session,
+   "soft" = optional / social. Leave "theme" empty if not needed.
+----------------------------------------------------------------*/
+const SPRINT = [
+  { date:"2026-09-18", dow:"Fri", title:"Arrival", theme:"Land, settle, meet the room.", sessions:[
+    { time:"Afternoon", title:"Arrivals & check-in", meta:"Hotel — add name" },
+    { time:"18:00", title:"Welcome dinner", meta:"Venue TBC · Whole cohort", type:"anchor" },
+  ]},
+  { date:"2026-09-19", dow:"Sat", title:"Day One", theme:"Set the frame for the week.", sessions:[
+    { time:"09:00", title:"Breakfast", meta:"Venue", type:"soft" },
+    { time:"09:30", title:"Opening — why we're here", meta:"Evolve team", type:"anchor" },
+    { time:"11:00", title:"Session title", meta:"Speaker · Room" },
+    { time:"13:00", title:"Lunch", meta:"", type:"soft" },
+    { time:"14:00", title:"Session title", meta:"Speaker · Room" },
+    { time:"17:00", title:"Free evening", meta:"", type:"soft" },
+  ]},
+  { date:"2026-09-20", dow:"Sun", title:"Day Two", theme:"", sessions:[
+    { time:"09:30", title:"Session title", meta:"Speaker · Room" },
+    { time:"13:00", title:"Lunch", meta:"", type:"soft" },
+    { time:"14:00", title:"Workshop title", meta:"Facilitator · Room", type:"anchor" },
+  ]},
+  { date:"2026-09-21", dow:"Mon", title:"Day Three", theme:"", sessions:[
+    { time:"09:30", title:"Session title", meta:"Speaker · Room" },
+    { time:"14:00", title:"Session title", meta:"Speaker · Room" },
+  ]},
+  { date:"2026-09-22", dow:"Tue", title:"Day Four", theme:"", sessions:[
+    { time:"09:30", title:"Session title", meta:"Speaker · Room" },
+    { time:"14:00", title:"Session title", meta:"Speaker · Room" },
+  ]},
+  { date:"2026-09-23", dow:"Wed", title:"Day Five", theme:"", sessions:[
+    { time:"09:30", title:"Session title", meta:"Speaker · Room" },
+    { time:"14:00", title:"Session title", meta:"Speaker · Room" },
+  ]},
+  { date:"2026-09-24", dow:"Thu", title:"Day Six", theme:"Pitch day.", sessions:[
+    { time:"09:30", title:"Final prep", meta:"Founders + coaches" },
+    { time:"14:00", title:"Pitches", meta:"Investors & guests", type:"anchor" },
+    { time:"19:00", title:"Closing dinner", meta:"Venue TBC", type:"anchor" },
+  ]},
+  { date:"2026-09-25", dow:"Fri", title:"Departure", theme:"", sessions:[
+    { time:"Morning", title:"Checkout & departures", meta:"" },
+  ]},
+];
+
+const MONTH = "Sep";
+const rail = document.getElementById('rail');
+const days = document.getElementById('days');
+const todayISO = new Date().toISOString().slice(0,10);
+
+SPRINT.forEach((d,i)=>{
+  const num = d.date.slice(8,10);
+  const id = 'day-'+num;
+  const isToday = d.date === todayISO;
+
+  const btn = document.createElement('button');
+  btn.className='day-btn';
+  btn.type='button';
+  btn.dataset.target=id;
+  btn.innerHTML = `<span class="dow">${d.dow}</span><span class="num">${num}</span>`;
+  btn.setAttribute('aria-label',`${d.dow} ${num} ${MONTH} — ${d.title}`);
+  btn.addEventListener('click',()=>document.getElementById(id).scrollIntoView({block:'start'}));
+  rail.appendChild(btn);
+
+  const sec = document.createElement('section');
+  sec.className='day'; sec.id=id;
+  const rows = d.sessions.map(s=>`
+    <div class="session ${s.type||''}">
+      <div class="time">${s.time}</div>
+      <div class="title">${s.title}</div>
+      ${s.meta ? `<div class="meta">${s.meta}</div>` : `<div class="meta"></div>`}
+    </div>`).join('');
+  sec.innerHTML = `
+    <div class="day-head">
+      <h2>${d.dow} ${num} ${MONTH}${isToday?'<span class="today-tag">Today</span>':''}</h2>
+      <div class="theme">${d.title}${d.theme?' — '+d.theme:''}</div>
+    </div>${rows}`;
+  days.appendChild(sec);
+});
+
+/* highlight the day you're reading */
+const btns = [...rail.querySelectorAll('.day-btn')];
+const setCurrent = id => btns.forEach(b=>b.setAttribute('aria-current', String(b.dataset.target===id)));
+const obs = new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting) {
+    setCurrent(e.target.id);
+    const b = rail.querySelector(`[data-target="${e.target.id}"]`);
+    if(b) b.scrollIntoView({block:'nearest',inline:'nearest'});
+  }});
+},{rootMargin:'-80px 0px -65% 0px'});
+document.querySelectorAll('.day').forEach(s=>obs.observe(s));
+
+/* open on today if we're mid-sprint */
+const todayBtn = btns.find(b=>('day-'+todayISO.slice(8,10))===b.dataset.target && todayISO.slice(0,7)==='2026-09');
+if(todayBtn) todayBtn.click();
+</script>
+</body>
+</html>
