@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Tallinn Sprint — Norrsken Evolve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap">
 <style>
   :root{
     --ink:#000000;
@@ -29,10 +32,15 @@
 
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
+  /* ---------- header page: full first screen ---------- */
+  .hero-page{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+  .hero-page .hero{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
+
   /* ---------- top utility row + masthead ---------- */
-  .utilrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
-    padding:14px 0 0;font-size:11px;letter-spacing:.01em;color:var(--mute)}
-  .utilrow .util:last-child{white-space:nowrap}
+  .utilrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:16px 0 0}
+  .utilrow .util{font-size:11px;letter-spacing:.01em;color:var(--mute)}
+  .utilrow .hint{font-family:'Caveat',var(--stack);font-weight:600;font-size:17px;letter-spacing:0;color:var(--ink)}
+  .utilrow .date{white-space:nowrap}
   .masthead{display:flex;align-items:center;padding:12px 0 0}
   .masthead .logo{height:26px;width:auto;display:block}
 
@@ -100,9 +108,9 @@
   .session.anchor .title{font-weight:700}
   .session.soft .title{font-weight:400;color:var(--mute)}
 
-  /* ---------- info ---------- */
-  .info{padding:56px 0 8px}
-  .info h2{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-bottom:24px}
+  /* ---------- practicalities (own page) ---------- */
+  .practical{padding:64px 0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+  .practical h2{font-size:clamp(34px,9vw,84px);font-weight:700;letter-spacing:-.03em;line-height:.95;margin-bottom:34px}
   .info-grid{display:grid;grid-template-columns:1fr;gap:28px}
   .card{border-top:1px solid var(--ink);padding-top:12px}
   .card h3{font-size:15px;font-weight:700;margin-bottom:6px}
@@ -110,9 +118,9 @@
   .card a{color:var(--live);text-decoration:none;border-bottom:1px solid currentColor}
   .card a:hover{background:var(--live);color:#fff}
 
-  /* ---------- glimpse (dark people section) ---------- */
-  .glimpse{background:var(--ink);color:#fff;padding:56px 0 60px}
-  .glimpse h2{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#fff;opacity:.55;margin-bottom:26px}
+  /* ---------- glimpse (dark people page) ---------- */
+  .glimpse{background:var(--ink);color:#fff;padding:64px 0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+  .glimpse h2{font-size:clamp(34px,9vw,84px);font-weight:700;letter-spacing:-.03em;line-height:.95;color:#fff;margin-bottom:34px}
   .glimpse-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px}
   .tile .media{aspect-ratio:3/4;overflow:hidden;background:#161616;display:flex;align-items:center;justify-content:center}
   .tile .media img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
@@ -138,10 +146,10 @@
 </head>
 <body>
 
-<div class="wrap">
+<div class="wrap hero-page">
   <div class="utilrow">
-    <span class="util">scroll down for more information</span>
-    <span class="util">18–25 September 2026</span>
+    <span class="util hint">scroll down for more information</span>
+    <span class="util date">18–25 September 2026</span>
   </div>
   <header class="masthead">
     <img class="logo" src="assets/logo.png" alt="Norrsken Evolve">
@@ -159,15 +167,40 @@
   </section>
 </div>
 
-<nav class="rail" aria-label="Jump to day">
-  <div class="wrap"><div class="rail-inner" id="rail"></div></div>
-</nav>
+<section class="schedule">
+  <nav class="rail" aria-label="Jump to day">
+    <div class="wrap"><div class="rail-inner" id="rail"></div></div>
+  </nav>
+  <main class="wrap" id="days"></main>
+</section>
 
-<main class="wrap" id="days"></main>
+<section class="glimpse">
+  <div class="wrap">
+    <h2>Glimpse of participation</h2>
+    <div class="glimpse-grid">
+      <figure class="tile">
+        <div class="media"><img src="assets/tamkivi.jpg" alt="Sten Tamkivi" style="object-position:58% 32%"></div>
+        <figcaption class="cap"><span class="name">Sten Tamkivi</span><span class="role">Partner, Plural</span></figcaption>
+      </figure>
+      <div class="tile">
+        <div class="media txt"><span class="firm">Plural</span></div>
+        <div class="cap"><span class="role">Partner</span></div>
+      </div>
+      <div class="tile">
+        <div class="media txt"><span class="firm">Karma VC</span></div>
+        <div class="cap"><span class="role">Partner</span></div>
+      </div>
+      <figure class="tile">
+        <div class="media"><img src="assets/villig.jpg" alt="Martin Villig" style="object-position:33% 28%"></div>
+        <figcaption class="cap"><span class="name">Martin Villig</span><span class="role">Co-founder, Bolt</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-<div class="wrap">
-  <section class="info">
-    <h2>Practical</h2>
+<section class="practical">
+  <div class="wrap">
+    <h2>Practicalities</h2>
     <div class="info-grid">
       <div class="card">
         <h3>Where we're based</h3>
@@ -193,30 +226,6 @@
         <h3>Dress &amp; weather</h3>
         <p>September in Tallinn runs 8–15°C. Bring a jacket. Dress is whatever you'd wear to build in.</p>
       </div>
-    </div>
-  </section>
-</div>
-
-<section class="glimpse">
-  <div class="wrap">
-    <h2>Glimpse of what to expect</h2>
-    <div class="glimpse-grid">
-      <figure class="tile">
-        <div class="media"><img src="assets/tamkivi.jpg" alt="Sten Tamkivi" style="object-position:58% 32%"></div>
-        <figcaption class="cap"><span class="name">Sten Tamkivi</span><span class="role">Partner, Plural</span></figcaption>
-      </figure>
-      <div class="tile">
-        <div class="media txt"><span class="firm">Plural</span></div>
-        <div class="cap"><span class="role">Partner</span></div>
-      </div>
-      <div class="tile">
-        <div class="media txt"><span class="firm">Karma VC</span></div>
-        <div class="cap"><span class="role">Partner</span></div>
-      </div>
-      <figure class="tile">
-        <div class="media"><img src="assets/villig.jpg" alt="Martin Villig" style="object-position:33% 28%"></div>
-        <figcaption class="cap"><span class="name">Martin Villig</span><span class="role">Co-founder, Bolt</span></figcaption>
-      </figure>
     </div>
   </div>
 </section>
@@ -313,11 +322,7 @@ SPRINT.forEach((d,i)=>{
 const btns = [...rail.querySelectorAll('.day-btn')];
 const setCurrent = id => btns.forEach(b=>b.setAttribute('aria-current', String(b.dataset.target===id)));
 const obs = new IntersectionObserver(es=>{
-  es.forEach(e=>{ if(e.isIntersecting) {
-    setCurrent(e.target.id);
-    const b = rail.querySelector(`[data-target="${e.target.id}"]`);
-    if(b) b.scrollIntoView({block:'nearest',inline:'nearest'});
-  }});
+  es.forEach(e=>{ if(e.isIntersecting) setCurrent(e.target.id); });
 },{rootMargin:'-80px 0px -65% 0px'});
 document.querySelectorAll('.day').forEach(s=>obs.observe(s));
 
