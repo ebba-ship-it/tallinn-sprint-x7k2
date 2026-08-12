@@ -122,9 +122,7 @@
     <div class="dates">
       <div>18–25 September 2026</div>
       <div><span>Tallinn, Estonia</span></div>
-      <div><span>Norrsken Evolve cohort</span></div>
     </div>
-    <p class="lede">Eight days in one room with the people building what Europe needs next. Everything you need for the week is on this page — where to be, when, and who you're with.</p>
   </section>
 </div>
 
@@ -249,7 +247,6 @@ SPRINT.forEach((d,i)=>{
         <div class="kicker">${d.dow} ${num} ${MONTH}${isToday?'<span class="today-tag">Today</span>':''}</div>
         <h2>${d.title}</h2>
       </div>
-      ${d.theme ? `<div class="theme">${d.theme}</div>` : ''}
     </div>${rows}`;
   days.appendChild(sec);
 });
