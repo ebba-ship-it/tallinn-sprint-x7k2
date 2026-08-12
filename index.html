@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Tallinn Sprint — Norrsken Evolve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap">
 <style>
   :root{
     --ink:#000000;
@@ -27,24 +30,40 @@
   }
   .wrap{max-width:1360px;margin:0 auto;padding:0 var(--gutter)}
 
-  /* ---------- masthead ---------- */
-  .masthead{display:flex;gap:32px;align-items:baseline;padding:20px 0 0;font-size:13px;letter-spacing:.01em}
-  .mark{font-weight:700;white-space:nowrap}
-  .mark small{display:block;font-weight:400;font-size:11px;letter-spacing:.02em}
-  .masthead .sect{color:var(--mute);text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-  /* ---------- hero ---------- */
-  .hero{padding:56px 0 32px;border-bottom:1px solid var(--ink)}
-  .hero h1{
-    font-weight:700;line-height:.86;letter-spacing:-.035em;
-    font-size:clamp(56px,15.5vw,220px);text-transform:uppercase;
+  /* ---------- masthead ---------- */
+  .masthead{display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap;padding:20px 0 0}
+  .masthead .logo{height:26px;width:auto;display:block}
+  .masthead .note{font-family:'Caveat',var(--stack);font-weight:600;font-size:23px;line-height:1;color:var(--ink)}
+
+  /* ---------- hero (layered: type behind photo) ---------- */
+  .hero{padding:34px 0 0;border-bottom:1px solid var(--ink)}
+  .hero-stage{position:relative}
+  .hero-type{
+    display:block;font-weight:700;text-transform:uppercase;
+    letter-spacing:-.045em;line-height:.8;font-size:clamp(68px,22vw,200px);
+    position:relative;z-index:1;
   }
-  .hero .dates{
-    margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 28px;
-    font-size:clamp(15px,2.2vw,22px);font-weight:500;
+  .hero-type.t{margin-bottom:-.13em}
+  .hero-type.b{margin-top:-.05em;text-align:right}
+  .hero-photo{position:relative;z-index:2;aspect-ratio:4/3;overflow:hidden}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 44%;display:block}
+  .hero-tag{
+    position:relative;z-index:3;display:inline-block;margin:16px 0 26px;
+    background:var(--live);color:#fff;font-size:12px;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;
   }
-  .hero .dates span{color:var(--mute);font-weight:400}
-  .hero .lede{margin-top:28px;max-width:52ch;font-size:16px;line-height:1.5}
+  @media (min-width:760px){
+    .hero{padding:44px 0 0}
+    .hero-type{font-size:clamp(120px,17vw,220px)}
+    .hero-photo{aspect-ratio:2/1}
+  }
+
+  /* ---------- grey label strip ---------- */
+  .strip{background:#EDEDED}
+  .strip-inner{display:flex;justify-content:space-between;align-items:center;padding-block:13px;
+    font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
 
   /* ---------- day rail ---------- */
   .rail{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--ink)}
@@ -113,17 +132,28 @@
 
 <div class="wrap">
   <header class="masthead">
-    <div class="mark">&lt;norrsken&gt;<small>Evolve</small></div>
-    <div class="sect">Sprint / Tallinn</div>
+    <img class="logo" src="assets/logo.png" alt="Norrsken Evolve">
+    <span class="note">Sprint 2026 Overview</span>
   </header>
 
   <section class="hero">
-    <h1>Tallinn<br>Sprint</h1>
-    <div class="dates">
-      <div>18–25 September 2026</div>
-      <div><span>Tallinn, Estonia</span></div>
+    <h1 class="vh">Tallinn Sprint — 18–25 September 2026, Tallinn</h1>
+    <div class="hero-stage" aria-hidden="true">
+      <span class="hero-type t">Tallinn</span>
+      <figure class="hero-photo">
+        <img src="assets/hero.jpg" alt="">
+      </figure>
+      <span class="hero-type b">Sprint</span>
     </div>
+    <span class="hero-tag">18–25 September 2026</span>
   </section>
+</div>
+
+<div class="strip">
+  <div class="wrap strip-inner">
+    <span>Sprint 2026</span>
+    <span>Tallinn</span>
+  </div>
 </div>
 
 <nav class="rail" aria-label="Jump to day">
