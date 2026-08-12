@@ -1,3 +1,9 @@
 .DS_Store
 assets:*.jpg
 assets:*.png
+
+# source portraits (originals kept locally)
+Sten Tamkivi.jpg
+2017-Martin-Villig-*.jpg
+karma_ventures.png
+pluralLogo2.png

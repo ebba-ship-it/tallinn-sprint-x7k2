@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Tallinn Sprint — Norrsken Evolve</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap">
 <style>
   :root{
     --ink:#000000;
@@ -32,13 +29,15 @@
 
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-  /* ---------- masthead ---------- */
-  .masthead{display:flex;gap:12px 16px;align-items:center;flex-wrap:wrap;padding:20px 0 0}
+  /* ---------- top utility row + masthead ---------- */
+  .utilrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+    padding:14px 0 0;font-size:11px;letter-spacing:.01em;color:var(--mute)}
+  .utilrow .util:last-child{white-space:nowrap}
+  .masthead{display:flex;align-items:center;padding:12px 0 0}
   .masthead .logo{height:26px;width:auto;display:block}
-  .masthead .note{font-family:'Caveat',var(--stack);font-weight:600;font-size:23px;line-height:1;color:var(--ink)}
 
   /* ---------- hero (layered: type behind photo) ---------- */
-  .hero{padding:34px 0 0;border-bottom:1px solid var(--ink)}
+  .hero{padding:30px 0 30px;border-bottom:1px solid var(--ink)}
   .hero-stage{position:relative}
   .hero-type{
     display:block;font-weight:700;text-transform:uppercase;
@@ -49,38 +48,33 @@
   .hero-type.b{margin-top:-.05em;text-align:right}
   .hero-photo{position:relative;z-index:2;aspect-ratio:4/3;overflow:hidden}
   .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 44%;display:block}
-  .hero-foot{display:flex;flex-direction:column;align-items:flex-end;gap:9px;margin:16px 0 26px}
-  .hero-foot .note{font-family:'Caveat',var(--stack);font-weight:600;font-size:22px;line-height:1;color:var(--ink)}
-  .hero-tag{
-    display:inline-block;background:var(--live);color:#fff;font-size:12px;font-weight:700;
-    letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;
-  }
   @media (min-width:760px){
-    .hero{padding:44px 0 0}
+    .hero{padding:40px 0 40px}
     .hero-type{font-size:clamp(120px,17vw,220px)}
     .hero-photo{aspect-ratio:2/1}
   }
-
-  /* ---------- grey label strip ---------- */
-  .strip{background:#EDEDED}
-  .strip-inner{display:flex;justify-content:space-between;align-items:center;padding-block:13px;
-    font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
 
   /* ---------- day rail ---------- */
   .rail{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid var(--ink)}
   .rail-inner{display:flex;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
   .rail-inner::-webkit-scrollbar{display:none}
   .day-btn{
-    flex:1 0 auto;min-width:74px;background:none;border:0;border-right:1px solid var(--rule);
+    flex:1 1 0;min-width:0;background:none;border:0;border-right:1px solid var(--rule);
     font-family:var(--stack);color:var(--ink);cursor:pointer;
-    padding:10px 8px 12px;text-align:left;transition:background .15s,color .15s;
+    display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
+    height:64px;padding:8px 7px 9px;text-align:left;overflow:hidden;
+    transition:background .15s,color .15s;
   }
   .day-btn:last-child{border-right:0}
-  .day-btn .dow{display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
-  .day-btn .num{display:block;font-size:clamp(26px,4.2vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1}
+  .day-btn .dow{font-size:10px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+  .day-btn .num{
+    font-weight:600;font-size:clamp(15px,4vw,26px);letter-spacing:-.03em;line-height:.9;
+    transition:font-size .2s ease;
+  }
   .day-btn:hover{background:#F2F2F2}
   .day-btn[aria-current="true"]{background:var(--ink);color:var(--paper)}
   .day-btn[aria-current="true"] .dow{color:var(--paper)}
+  .day-btn[aria-current="true"] .num{font-weight:700;font-size:clamp(30px,8.4vw,54px)}
   .day-btn:focus-visible{outline:3px solid var(--live);outline-offset:-3px}
 
   /* ---------- day sections ---------- */
@@ -116,6 +110,17 @@
   .card a{color:var(--live);text-decoration:none;border-bottom:1px solid currentColor}
   .card a:hover{background:var(--live);color:#fff}
 
+  /* ---------- glimpse (dark people section) ---------- */
+  .glimpse{background:var(--ink);color:#fff;padding:56px 0 60px}
+  .glimpse h2{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#fff;opacity:.55;margin-bottom:26px}
+  .glimpse-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 16px}
+  .tile .media{aspect-ratio:3/4;overflow:hidden;background:#161616;display:flex;align-items:center;justify-content:center}
+  .tile .media img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+  .tile .media.txt .firm{font-weight:700;font-size:clamp(20px,6.5vw,30px);letter-spacing:-.02em;line-height:1.05;text-align:center;padding:0 12px}
+  .tile .cap{padding-top:11px}
+  .tile .name{display:block;font-weight:700;font-size:14px;line-height:1.2}
+  .tile .role{display:block;font-size:11px;color:#9a9a9a;margin-top:3px}
+
   footer{padding:64px 0 48px;border-top:1px solid var(--ink);margin-top:56px}
   footer .big{font-size:clamp(26px,6vw,64px);font-weight:700;letter-spacing:-.035em;line-height:.95;text-transform:uppercase}
   footer .small{margin-top:20px;font-size:12px;color:var(--mute)}
@@ -126,15 +131,20 @@
     .session{grid-template-columns:110px minmax(0,1.6fr) minmax(0,1fr);gap:0 28px;align-items:baseline}
     .session .meta{grid-column:3;margin-top:0;text-align:left}
     .info-grid{grid-template-columns:repeat(3,1fr);gap:36px}
+    .day-btn{height:92px;padding:12px 12px 14px}
+    .glimpse-grid{grid-template-columns:repeat(4,1fr);gap:32px 24px}
   }
 </style>
 </head>
 <body>
 
 <div class="wrap">
+  <div class="utilrow">
+    <span class="util">scroll down for more information</span>
+    <span class="util">18–25 September 2026</span>
+  </div>
   <header class="masthead">
     <img class="logo" src="assets/logo.png" alt="Norrsken Evolve">
-    <span class="note">scroll down for more information</span>
   </header>
 
   <section class="hero">
@@ -146,18 +156,7 @@
       </figure>
       <span class="hero-type b">Sprint</span>
     </div>
-    <div class="hero-foot">
-      <span class="note">Sprint 2026 Overview</span>
-      <span class="hero-tag">18–25 September 2026</span>
-    </div>
   </section>
-</div>
-
-<div class="strip">
-  <div class="wrap strip-inner">
-    <span>Sprint 2026</span>
-    <span>Tallinn</span>
-  </div>
 </div>
 
 <nav class="rail" aria-label="Jump to day">
@@ -196,7 +195,33 @@
       </div>
     </div>
   </section>
+</div>
 
+<section class="glimpse">
+  <div class="wrap">
+    <h2>Glimpse of what to expect</h2>
+    <div class="glimpse-grid">
+      <figure class="tile">
+        <div class="media"><img src="assets/tamkivi.jpg" alt="Sten Tamkivi" style="object-position:58% 32%"></div>
+        <figcaption class="cap"><span class="name">Sten Tamkivi</span><span class="role">Partner, Plural</span></figcaption>
+      </figure>
+      <div class="tile">
+        <div class="media txt"><span class="firm">Plural</span></div>
+        <div class="cap"><span class="role">Partner</span></div>
+      </div>
+      <div class="tile">
+        <div class="media txt"><span class="firm">Karma VC</span></div>
+        <div class="cap"><span class="role">Partner</span></div>
+      </div>
+      <figure class="tile">
+        <div class="media"><img src="assets/villig.jpg" alt="Martin Villig" style="object-position:33% 28%"></div>
+        <figcaption class="cap"><span class="name">Martin Villig</span><span class="role">Co-founder, Bolt</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
   <footer>
     <div class="big">Be part of<br>the solution.</div>
   </footer>
