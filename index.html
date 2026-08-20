@@ -42,7 +42,7 @@
   .chapter-title{font-size:clamp(36px,8.5vw,76px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:0 0 40px}
   .glimpse .chapter-title{color:#fff}
   .schedule .chapter-title{margin-bottom:16px}
-  .cal-copy{margin:0 0 14px;font-size:14px;color:#3a3a3a;line-height:1.55;max-width:60ch}
+  .cal-copy{margin:0 0 14px;font-size:14px;color:#D23B2B;font-weight:500;line-height:1.55;max-width:60ch}
   .cal-sub{margin:0 0 40px;font-size:14px}
   .cal-sub a{color:var(--ink);text-underline-offset:3px}
   .cal-sub a:hover{color:var(--live)}
@@ -164,7 +164,7 @@
   .roster-row:hover{transform:scale(1.02)}
   .roster .c-company{display:block}
   .roster .co{display:block;font-size:15px;font-weight:500}
-  .roster .co-url{display:block;font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+  .roster .co-url{display:none}
   .roster .c-cat{display:block;font-size:13px;color:var(--mute);margin-top:6px}
   .roster .c-founders{display:block;font-size:13px;margin-top:6px;overflow-wrap:anywhere}
   .roster a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
@@ -293,12 +293,8 @@
         <p>Check the calendar for locations — each session lists its venue and address.</p>
       </div>
       <div class="card">
-        <h3>What to bring</h3>
-        <p>Laptop, charger, current deck, running shoes, and anything specific each session needs.</p>
-      </div>
-      <div class="card">
         <h3>Dress &amp; weather</h3>
-        <p>September in Tallinn runs 8–15°C. Bring a jacket. Dress is whatever you'd wear to build in.</p>
+        <p>September in Tallinn runs 8–15°C — bring a jacket. We'd also recommend packing running clothes: Siim will be hosting a run.</p>
       </div>
     </div>
   </div>
@@ -392,8 +388,7 @@ const SPRINT = [
     { time:"", title:"Recommended arrival in Tallinn", type:"soft" },
   ]},
   { date:"2026-09-18", dow:"Fri", title:"Intro Day", sessions:[
-    { time:"10:00", title:"Intro Day", type:"anchor", desc:`Kick off at <a href="https://www.yayaki.eu/" target="_blank" rel="noopener noreferrer">Yayaki House</a> — <a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x46929357915c6f0d:0x78aa13fd4ffc23e0?sa=X&ved=1t:8290&ictx=111" target="_blank" rel="noopener noreferrer">Narva mnt 7b, 10117 Tallinn</a>.` },
-    { time:"14:00", title:"Travel to the retreat", type:"soft" },
+    { title:"Intro Day and Travel to Retreat", type:"anchor", desc:`<ul><li>Start: 10am</li><li>Location: <a href="https://www.yayaki.eu/" target="_blank" rel="noopener noreferrer">Yayaki House</a> (<a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x46929357915c6f0d:0x78aa13fd4ffc23e0?sa=X&ved=1t:8290&ictx=111" target="_blank" rel="noopener noreferrer">Narva mnt 7b, 10117 Tallinn, Estonia</a>)</li><li>Travel to offsite @ 2pm</li></ul>` },
   ]},
   { date:"2026-09-19", dow:"Sat", title:"Retreat", sessions:[
     { time:"", title:"Offsite retreat", type:"anchor", desc:`More information on arrival.` },
@@ -421,8 +416,9 @@ const SPRINT = [
     { time:"18:30", title:"Closing Dinner", type:"anchor", desc:`📍 TBA<br><br>As Nelly Furtado sang, all good things come to an end. 🫶 Time to celebrate this sprint and all the achievements and connections made — join us for the closing dinner.` },
   ]},
   { date:"2026-09-25", dow:"Fri", title:"Day Five", sessions:[
+    { title:"Run with Siim", desc:`Our resident runner Siim takes you on an easy 45-minute jog around the city — the best way to see Tallinn and kick-start your day. Relaxed tempo, all levels welcome. Just show up in your running shoes.` },
     { time:"08:00", title:"Pitch Practice", desc:`Group session where you'll keep developing the story you'll present on stage at Impact Week in Barcelona. ☀️` },
-    { time:"11:00", title:"Deep Tech Lunch 🍴", desc:`A curated lunch with some of the sharpest founders, operators, and investors building in deep tech — a chance to make real connections and find the ones worth knowing.<br><br>Separate registration via Luma. We'll share the guest list, including the VCs attending, beforehand so you can come prepared. ☀️` },
+    { time:"11:00", title:"Deep Tech Lunch", desc:`A curated lunch with some of the sharpest founders, operators, and investors building in deep tech — a chance to make real connections and find the ones worth knowing.<br><br>Separate registration via Luma. We'll share the guest list, including the VCs attending, beforehand so you can come prepared. ☀️` },
   ]},
 ];
 
