@@ -42,6 +42,7 @@
   .chapter-title{font-size:clamp(36px,8.5vw,76px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:0 0 40px}
   .glimpse .chapter-title{color:#fff}
   .schedule .chapter-title{margin-bottom:16px}
+  .cal-copy{margin:0 0 14px;font-size:14px;color:#3a3a3a;line-height:1.55;max-width:60ch}
   .cal-sub{margin:0 0 40px;font-size:14px}
   .cal-sub a{color:var(--ink);text-underline-offset:3px}
   .cal-sub a:hover{color:var(--live)}
@@ -109,21 +110,23 @@
     letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;vertical-align:middle;margin-left:10px;
   }
 
-  .session{
-    display:grid;grid-template-columns:60px 1fr;gap:0 16px;
-    padding:20px 0;border-top:1px solid var(--rule);align-items:start;
-  }
+  .session{border-top:1px solid var(--rule)}
   .session:first-of-type{border-top:1px solid var(--ink)}
-  .session .time{font-family:var(--mono);font-size:13px;letter-spacing:-.03em;padding-top:4px;white-space:nowrap;color:var(--mute)}
-  .session .title{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
-  .session .desc{font-size:14px;color:#3a3a3a;line-height:1.55;margin-top:8px;max-width:68ch}
+  .session summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:18px 0}
+  .session summary::-webkit-details-marker{display:none}
+  .session summary:focus-visible{outline:3px solid var(--live);outline-offset:-3px}
+  .session.no-toggle{padding:18px 0}
+  .session .title{font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+  .session.anchor .title{font-weight:700}
+  .session.soft .title{font-weight:400;color:var(--mute)}
+  .session .s-toggle{flex:none;position:relative;width:13px;height:13px;margin-top:5px}
+  .session .s-toggle::before,.session .s-toggle::after{content:"";position:absolute;left:0;top:6px;width:13px;height:1.5px;background:var(--mute)}
+  .session .s-toggle::after{transform:rotate(90deg);transition:opacity .2s ease}
+  details.session[open] .s-toggle::after{opacity:0}
+  .session .desc{font-size:14px;color:#3a3a3a;line-height:1.55;max-width:68ch;padding:0 0 20px}
   .session .desc a{color:var(--ink);text-underline-offset:2px}
   .session .desc ul{margin:8px 0 0;padding-left:18px}
   .session .desc li{margin:4px 0}
-  .session .meta{font-size:13px;color:var(--mute);margin-top:8px}
-  .session .meta a{color:var(--ink)}
-  .session.anchor .title{font-weight:700}
-  .session.soft .title{font-weight:400;color:var(--mute)}
   .session.soft .desc{color:var(--mute)}
 
   /* ---------- practicalities (own page) ---------- */
@@ -155,16 +158,17 @@
 
   /* ---------- who's joining (reference roster) ---------- */
   .roster{padding:96px 0}
-  .roster .section-label{margin-bottom:26px}
   .roster-head{display:none}
-  .roster-row{border-top:1px solid var(--rule);padding:14px 0}
+  .roster-row{border-top:1px solid var(--rule);padding:16px 0;transition:transform .18s ease;transform-origin:left center}
   .roster-row:first-of-type{border-top:1px solid var(--ink)}
-  .roster .c-company{display:block;font-size:14px;font-weight:500}
-  .roster .c-web{display:block;font-size:13px;color:var(--mute);margin-top:3px;overflow-wrap:anywhere}
-  .roster .c-cat{display:block;font-size:13px;color:var(--mute);margin-top:3px}
-  .roster .c-founders{display:block;font-size:13px;margin-top:5px;overflow-wrap:anywhere}
+  .roster-row:hover{transform:scale(1.02)}
+  .roster .c-company{display:block}
+  .roster .co{display:block;font-size:15px;font-weight:500}
+  .roster .co-url{display:block;font-size:13px;margin-top:2px;overflow-wrap:anywhere}
+  .roster .c-cat{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+  .roster .c-founders{display:block;font-size:13px;margin-top:6px;overflow-wrap:anywhere}
   .roster a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
-  .roster .c-web a{color:var(--mute)}
+  .roster a.co-url{color:var(--mute)}
   .roster a:hover{color:var(--live)}
 
   footer{padding:64px 0 48px;border-top:1px solid var(--ink);margin-top:56px}
@@ -174,7 +178,6 @@
   @media (min-width:760px){
     :root{--gutter:40px}
     .day-head{grid-template-columns:minmax(240px,1fr) 2fr;align-items:end;gap:24px}
-    .session{grid-template-columns:104px 1fr;gap:0 32px}
     .info-grid{grid-template-columns:repeat(3,1fr);gap:36px}
     .day-btn{height:92px;padding:12px 12px 14px}
     .glimpse-grid{grid-template-columns:repeat(4,1fr);gap:32px 24px}
@@ -182,11 +185,12 @@
     .glimpse,.practical{padding:150px 0}
     .roster{padding:150px 0}
     .chapter-title{margin-bottom:60px}
-    .roster-head,.roster-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,1.7fr);gap:0 22px;align-items:baseline}
+    .roster-head,.roster-row{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1.1fr) minmax(0,1.9fr);gap:0 24px;align-items:baseline}
     .roster-head{border-top:1px solid var(--ink);padding:0 0 12px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
     .roster-row{padding:16px 0}
     .roster-row:first-of-type{border-top:1px solid var(--rule)}
-    .roster .c-company,.roster .c-web,.roster .c-cat,.roster .c-founders{margin:0}
+    .roster .c-cat,.roster .c-founders{margin:0}
+    .roster .co-url{margin-top:3px}
   }
 </style>
 </head>
@@ -209,7 +213,7 @@
       </figure>
       <span class="hero-type b">Sprint</span>
     </div>
-    <span class="hint">scroll down for more information</span>
+    <span class="hint">keep scrolling — there's more below</span>
   </section>
 </div>
 
@@ -217,6 +221,7 @@
   <div class="wrap">
     <p class="section-label">The Week</p>
     <h2 class="chapter-title">The Schedule</h2>
+    <p class="cal-copy">Please subscribe to the calendar to always stay up to date — it's where you'll find the location and time for every session.</p>
     <p class="cal-sub"><a href="https://calendar.google.com/calendar/embed?src=c_577eaaa67f6880d16c00e07947b31130928326fa41fcd18f2cbb2b51533440b7%40group.calendar.google.com&amp;ctz=Europe%2FStockholm" target="_blank" rel="noopener noreferrer">Subscribe to the calendar ↗</a></p>
   </div>
   <nav class="rail" aria-label="Jump to day">
@@ -285,23 +290,11 @@
     <div class="info-grid">
       <div class="card">
         <h3>Where we're based</h3>
-        <p>Add the venue name and address here. Include the room you're in and how to get through the front desk.</p>
-      </div>
-      <div class="card">
-        <h3>Getting around</h3>
-        <p>Airport to city centre, tram lines, and whether taxis are covered. Add the Bolt/Uber note if relevant.</p>
-      </div>
-      <div class="card">
-        <h3>Who to call</h3>
-        <p>Add the on-the-ground contact and a phone number. <a href="mailto:hello@example.com">Email the team</a></p>
+        <p>Check the calendar for locations — each session lists its venue and address.</p>
       </div>
       <div class="card">
         <h3>What to bring</h3>
-        <p>Laptop, charger, current deck, anything specific each session needs.</p>
-      </div>
-      <div class="card">
-        <h3>Wifi &amp; docs</h3>
-        <p>Network name, password, and a link to the shared drive with session materials.</p>
+        <p>Laptop, charger, current deck, running shoes, and anything specific each session needs.</p>
       </div>
       <div class="card">
         <h3>Dress &amp; weather</h3>
@@ -313,82 +306,71 @@
 
 <section class="roster">
   <div class="wrap">
-    <p class="section-label">Who's Joining</p>
+    <p class="section-label">The Cohort</p>
+    <h2 class="chapter-title">Who's Joining</h2>
     <div class="roster-table">
       <div class="roster-head">
-        <span>Company</span><span>Website</span><span>Category</span><span>Founders</span>
+        <span>Company</span><span>Category</span><span>Founders</span>
       </div>
       <div class="roster-row">
-        <span class="c-company"><a href="https://atlaseuropa.ai" target="_blank" rel="noopener noreferrer">Elergi (prev. Atlas)</a></span>
-        <span class="c-web"><a href="https://atlaseuropa.ai" target="_blank" rel="noopener noreferrer">atlaseuropa.ai</a></span>
-        <span class="c-cat">Energy</span>
-        <span class="c-founders"><a href="https://www.linkedin.com/in/thomas-atherton/" target="_blank" rel="noopener noreferrer">Thomas Atherton</a>, <a href="https://www.linkedin.com/in/tohlson/" target="_blank" rel="noopener noreferrer">Tomas Ohlson</a>, <a href="https://www.linkedin.com/in/hassbring/" target="_blank" rel="noopener noreferrer">Isak Hassbring</a></span>
+        <div class="c-company"><a class="co" href="https://atlaseuropa.ai" target="_blank" rel="noopener noreferrer">Elergi (prev. Atlas)</a><a class="co-url" href="https://atlaseuropa.ai" target="_blank" rel="noopener noreferrer">atlaseuropa.ai</a></div>
+        <div class="c-cat">Energy</div>
+        <div class="c-founders"><a href="https://www.linkedin.com/in/thomas-atherton/" target="_blank" rel="noopener noreferrer">Thomas Atherton</a>, <a href="https://www.linkedin.com/in/tohlson/" target="_blank" rel="noopener noreferrer">Tomas Ohlson</a>, <a href="https://www.linkedin.com/in/hassbring/" target="_blank" rel="noopener noreferrer">Isak Hassbring</a></div>
       </div>
       <div class="roster-row">
-        <span class="c-company"><a href="https://infininode.com" target="_blank" rel="noopener noreferrer">Infininode Technologies AB</a></span>
-        <span class="c-web"><a href="https://infininode.com" target="_blank" rel="noopener noreferrer">infininode.com</a></span>
-        <span class="c-cat">AI Infrastructure</span>
-        <span class="c-founders"><a href="https://www.linkedin.com/in/patrik-millsjo/" target="_blank" rel="noopener noreferrer">Patrik Millsjö</a></span>
+        <div class="c-company"><a class="co" href="https://infininode.com" target="_blank" rel="noopener noreferrer">Infininode Technologies AB</a><a class="co-url" href="https://infininode.com" target="_blank" rel="noopener noreferrer">infininode.com</a></div>
+        <div class="c-cat">AI Infrastructure</div>
+        <div class="c-founders"><a href="https://www.linkedin.com/in/patrik-millsjo/" target="_blank" rel="noopener noreferrer">Patrik Millsjö</a></div>
       </div>
       <div class="roster-row">
-        <span class="c-company"><a href="https://everilabs.com" target="_blank" rel="noopener noreferrer">Everilabs</a></span>
-        <span class="c-web"><a href="https://everilabs.com" target="_blank" rel="noopener noreferrer">everilabs.com</a></span>
-        <span class="c-cat">HealthTech</span>
-        <span class="c-founders"><a href="https://www.linkedin.com/in/ludvig-fraenkel/" target="_blank" rel="noopener noreferrer">Ludvig Fraenkel</a>, <a href="https://www.linkedin.com/in/erik-dahlqvist1/" target="_blank" rel="noopener noreferrer">Erik Dahlqvist</a>, <a href="https://www.linkedin.com/in/chaitanya-katpatal/" target="_blank" rel="noopener noreferrer">Chaitanya Katpatal</a></span>
+        <div class="c-company"><a class="co" href="https://everilabs.com" target="_blank" rel="noopener noreferrer">Everilabs</a><a class="co-url" href="https://everilabs.com" target="_blank" rel="noopener noreferrer">everilabs.com</a></div>
+        <div class="c-cat">HealthTech</div>
+        <div class="c-founders"><a href="https://www.linkedin.com/in/ludvig-fraenkel/" target="_blank" rel="noopener noreferrer">Ludvig Fraenkel</a>, <a href="https://www.linkedin.com/in/erik-dahlqvist1/" target="_blank" rel="noopener noreferrer">Erik Dahlqvist</a>, <a href="https://www.linkedin.com/in/chaitanya-katpatal/" target="_blank" rel="noopener noreferrer">Chaitanya Katpatal</a></div>
       </div>
       <div class="roster-row">
-        <span class="c-company"><a href="https://motion.one" target="_blank" rel="noopener noreferrer">Motion</a></span>
-        <span class="c-web"><a href="https://motion.one" target="_blank" rel="noopener noreferrer">motion.one</a></span>
-        <span class="c-cat">Robotics</span>
-        <span class="c-founders"><a href="https://www.linkedin.com/in/astvns/" target="_blank" rel="noopener noreferrer">Alexander Stevens</a></span>
+        <div class="c-company"><a class="co" href="https://motion.one" target="_blank" rel="noopener noreferrer">Motion</a><a class="co-url" href="https://motion.one" target="_blank" rel="noopener noreferrer">motion.one</a></div>
+        <div class="c-cat">Robotics</div>
+        <div class="c-founders"><a href="https://www.linkedin.com/in/astvns/" target="_blank" rel="noopener noreferrer">Alexander Stevens</a></div>
       </div>
       <div class="roster-row">
-        <span class="c-company"><a href="https://whistlerobotics.com" target="_blank" rel="noopener noreferrer">Whistle Robotics</a></span>
-        <span class="c-web"><a href="https://whistlerobotics.com" target="_blank" rel="noopener noreferrer">whistlerobotics.com</a></span>
-        <span class="c-cat">Robotics</span>
-        <span class="c-founders"><a href="https://www.linkedin.com/in/funchal/" target="_blank" rel="noopener noreferrer">Giovanni Funchal</a>, <a href="https://www.linkedin.com/in/peternbutler1/" target="_blank" rel="noopener noreferrer">Peter Butler</a></span>
+        <div class="c-company"><a class="co" href="https://whistlerobotics.com" target="_blank" rel="noopener noreferrer">Whistle Robotics</a><a class="co-url" href="https://whistlerobotics.com" target="_blank" rel="noopener noreferrer">whistlerobotics.com</a></div>
+        <div class="c-cat">Robotics</div>
+        <div class="c-founders"><a href="https://www.linkedin.com/in/funchal/" target="_blank" rel="noopener noreferrer">Giovanni Funchal</a>, <a href="https://www.linkedin.com/in/peternbutler1/" target="_blank" rel="noopener noreferrer">Peter Butler</a></div>
       </div>
       <div class="roster-row">
-        <span class="c-company"><a href="https://leio.io" target="_blank" rel="noopener noreferrer">Leio</a></span>
-        <span class="c-web"><a href="https://leio.io" target="_blank" rel="noopener noreferrer">leio.io</a></span>
-        <span class="c-cat">FoodTech</span>
-        <span class="c-founders"><a href="https://www.linkedin.com/in/melanierannula/" target="_blank" rel="noopener noreferrer">Melanie Rannula</a></span>
+        <div class="c-company"><a class="co" href="https://leio.io" target="_blank" rel="noopener noreferrer">Leio</a><a class="co-url" href="https://leio.io" target="_blank" rel="noopener noreferrer">leio.io</a></div>
+        <div class="c-cat">FoodTech</div>
+        <div class="c-founders"><a href="https://www.linkedin.com/in/melanierannula/" target="_blank" rel="noopener noreferrer">Melanie Rannula</a></div>
       </div>
       <div class="roster-row">
-        <span class="c-company"><a href="https://solinide.com" target="_blank" rel="noopener noreferrer">Solinide Photonics</a></span>
-        <span class="c-web"><a href="https://solinide.com" target="_blank" rel="noopener noreferrer">solinide.com</a></span>
-        <span class="c-cat">Photonics</span>
-        <span class="c-founders"><a href="https://www.linkedin.com/in/marcello-girardi-0664a360/" target="_blank" rel="noopener noreferrer">Marcello Girardi</a></span>
+        <div class="c-company"><a class="co" href="https://solinide.com" target="_blank" rel="noopener noreferrer">Solinide Photonics</a><a class="co-url" href="https://solinide.com" target="_blank" rel="noopener noreferrer">solinide.com</a></div>
+        <div class="c-cat">Photonics</div>
+        <div class="c-founders"><a href="https://www.linkedin.com/in/marcello-girardi-0664a360/" target="_blank" rel="noopener noreferrer">Marcello Girardi</a></div>
       </div>
       <div class="roster-row">
-        <span class="c-company">Matter Machine</span>
-        <span class="c-web"></span>
-        <span class="c-cat">Materials, Minerals &amp; Chemicals</span>
-        <span class="c-founders"><a href="https://www.linkedin.com/in/gordon-sanghera-2430861/" target="_blank" rel="noopener noreferrer">Gordon Sanghera</a></span>
+        <div class="c-company"><span class="co">Matter Machine</span></div>
+        <div class="c-cat">Materials, Minerals &amp; Chemicals</div>
+        <div class="c-founders"><a href="https://www.linkedin.com/in/gordon-sanghera-2430861/" target="_blank" rel="noopener noreferrer">Gordon Sanghera</a></div>
       </div>
       <div class="roster-row">
-        <span class="c-company"><a href="https://volvetech.com" target="_blank" rel="noopener noreferrer">Volve Tech</a></span>
-        <span class="c-web"><a href="https://volvetech.com" target="_blank" rel="noopener noreferrer">volvetech.com</a></span>
-        <span class="c-cat">Construction</span>
-        <span class="c-founders"><a href="https://www.linkedin.com/in/hermanbjornsmith/" target="_blank" rel="noopener noreferrer">Herman Bjørn Smith</a>, <a href="https://www.linkedin.com/in/ajdovland/" target="_blank" rel="noopener noreferrer">Alf Jørgen Dovland</a>, <a href="https://www.linkedin.com/in/abyl-ikhsanov/" target="_blank" rel="noopener noreferrer">Abyl Ikhsanov</a></span>
+        <div class="c-company"><a class="co" href="https://volvetech.com" target="_blank" rel="noopener noreferrer">Volve Tech</a><a class="co-url" href="https://volvetech.com" target="_blank" rel="noopener noreferrer">volvetech.com</a></div>
+        <div class="c-cat">Construction</div>
+        <div class="c-founders"><a href="https://www.linkedin.com/in/hermanbjornsmith/" target="_blank" rel="noopener noreferrer">Herman Bjørn Smith</a>, <a href="https://www.linkedin.com/in/ajdovland/" target="_blank" rel="noopener noreferrer">Alf Jørgen Dovland</a>, <a href="https://www.linkedin.com/in/abyl-ikhsanov/" target="_blank" rel="noopener noreferrer">Abyl Ikhsanov</a></div>
       </div>
       <div class="roster-row">
-        <span class="c-company"><a href="https://theredmetalcompany.com" target="_blank" rel="noopener noreferrer">The Red Metal Company</a></span>
-        <span class="c-web"><a href="https://theredmetalcompany.com" target="_blank" rel="noopener noreferrer">theredmetalcompany.com</a></span>
-        <span class="c-cat">Materials, Minerals &amp; Chemicals</span>
-        <span class="c-founders"><a href="https://www.linkedin.com/in/hugo-leandri/" target="_blank" rel="noopener noreferrer">Hugo Leandri</a></span>
+        <div class="c-company"><a class="co" href="https://theredmetalcompany.com" target="_blank" rel="noopener noreferrer">The Red Metal Company</a><a class="co-url" href="https://theredmetalcompany.com" target="_blank" rel="noopener noreferrer">theredmetalcompany.com</a></div>
+        <div class="c-cat">Materials, Minerals &amp; Chemicals</div>
+        <div class="c-founders"><a href="https://www.linkedin.com/in/hugo-leandri/" target="_blank" rel="noopener noreferrer">Hugo Leandri</a></div>
       </div>
       <div class="roster-row">
-        <span class="c-company">Nova Calyx</span>
-        <span class="c-web"></span>
-        <span class="c-cat">Biotech</span>
-        <span class="c-founders"><a href="https://www.linkedin.com/in/daanluining/" target="_blank" rel="noopener noreferrer">Daan Luining</a>, <a href="https://www.linkedin.com/in/joseamadoblanco/" target="_blank" rel="noopener noreferrer">José Amado-Blanco</a></span>
+        <div class="c-company"><span class="co">Nova Calyx</span></div>
+        <div class="c-cat">Biotech</div>
+        <div class="c-founders"><a href="https://www.linkedin.com/in/daanluining/" target="_blank" rel="noopener noreferrer">Daan Luining</a>, <a href="https://www.linkedin.com/in/joseamadoblanco/" target="_blank" rel="noopener noreferrer">José Amado-Blanco</a></div>
       </div>
       <div class="roster-row">
-        <span class="c-company"><a href="https://holotraps.com" target="_blank" rel="noopener noreferrer">Holotraps</a></span>
-        <span class="c-web"><a href="https://holotraps.com" target="_blank" rel="noopener noreferrer">holotraps.com</a></span>
-        <span class="c-cat">Deeptech</span>
-        <span class="c-founders"><a href="https://www.linkedin.com/in/holotraps/" target="_blank" rel="noopener noreferrer">Ahsan Murtaza Memon</a>, <a href="https://www.linkedin.com/in/sibrendepreter/" target="_blank" rel="noopener noreferrer">Sibren De Preter</a></span>
+        <div class="c-company"><a class="co" href="https://holotraps.com" target="_blank" rel="noopener noreferrer">Holotraps</a><a class="co-url" href="https://holotraps.com" target="_blank" rel="noopener noreferrer">holotraps.com</a></div>
+        <div class="c-cat">Deeptech</div>
+        <div class="c-founders"><a href="https://www.linkedin.com/in/holotraps/" target="_blank" rel="noopener noreferrer">Ahsan Murtaza Memon</a>, <a href="https://www.linkedin.com/in/sibrendepreter/" target="_blank" rel="noopener noreferrer">Sibren De Preter</a></div>
       </div>
     </div>
   </div>
@@ -465,15 +447,16 @@ SPRINT.forEach((d,i)=>{
 
   const sec = document.createElement('section');
   sec.className='day'; sec.id=id;
-  const rows = d.sessions.map(s=>`
-    <div class="session ${s.type||''}">
-      <div class="time">${s.time||''}</div>
-      <div class="s-body">
-        <div class="title">${s.title}</div>
-        ${s.desc?`<div class="desc">${s.desc}</div>`:''}
-        ${s.meta?`<div class="meta">${s.meta}</div>`:''}
-      </div>
-    </div>`).join('');
+  const rows = d.sessions.map(s=>{
+    const cls = `session ${s.type||''}`.trim();
+    if(s.desc){
+      return `<details class="${cls}">
+      <summary><span class="title">${s.title}</span><span class="s-toggle" aria-hidden="true"></span></summary>
+      <div class="desc">${s.desc}</div>
+    </details>`;
+    }
+    return `<div class="${cls} no-toggle"><span class="title">${s.title}</span></div>`;
+  }).join('');
   sec.innerHTML = `
     <div class="day-head">
       <div class="day-headline">
