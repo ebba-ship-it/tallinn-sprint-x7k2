@@ -42,10 +42,10 @@
   .chapter-title{font-size:clamp(36px,8.5vw,76px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:0 0 40px}
   .glimpse .chapter-title{color:#fff}
   .schedule .chapter-title{margin-bottom:16px}
-  .cal-copy{margin:0 0 10px;font-size:13.5px;color:var(--mute);font-weight:400;line-height:1.55;max-width:64ch}
+  .cal-copy{margin:0 0 8px;font-size:13.5px;color:var(--mute);font-weight:400;line-height:1.55;max-width:64ch}
   .cal-copy .red{color:#D23B2B;font-weight:600}
-  .tz-note{margin:0 0 12px;font-size:13px;color:var(--mute);max-width:60ch;line-height:1.5}
-  .cal-sub{margin:0 0 30px;font-size:14px}
+  .cal-sub{margin:0 0 14px;font-size:14px}
+  .tz-note{margin:0 0 30px;font-size:13px;color:var(--mute);max-width:60ch;line-height:1.5}
   .cal-sub a{color:var(--ink);text-underline-offset:3px}
   .cal-sub a:hover{color:var(--live)}
   /* ---------- top utility row + masthead ---------- */
@@ -239,8 +239,8 @@
     <p class="section-label">The Week</p>
     <h2 class="chapter-title">The Schedule</h2>
     <p class="cal-copy"><span class="red">Subscribe</span> to the Sprint calendar to add the full Tallinn Sprint schedule to your own. You'll also see meetings with your GP leads and sidekicks, 1:1 advisory sessions, and a few fun bits we'll run for marketing appear in the calendar along the way.</p>
-    <p class="tz-note">Tap any session for run time, location and details. All times shown in Tallinn time (Europe/Tallinn).</p>
     <p class="cal-sub"><a href="https://calendar.google.com/calendar/embed?src=c_577eaaa67f6880d16c00e07947b31130928326fa41fcd18f2cbb2b51533440b7%40group.calendar.google.com&amp;ctz=Europe%2FStockholm" target="_blank" rel="noopener noreferrer">Add to your calendar ↗</a></p>
+    <p class="tz-note">Tap any session for run time, location and details. All times shown in Tallinn time (Europe/Tallinn).</p>
   </div>
   <nav class="rail" aria-label="Jump to day">
     <div class="wrap"><div class="rail-inner" id="rail"></div></div>
@@ -404,7 +404,7 @@
 const SPRINT = [
   { date:"2026-09-18", dow:"Thu", title:"Intro Day", sessions:[
     { title:"Intro Day", type:"anchor", start:"10:00", end:"13:00", loc:"Yayaki House (Narva mnt 7b, 10117 Tallinn, Estonia)", blurb:`Welcome to Tallinn, and let's kick off the sprint! 🫶 Today marks the first day of the sprint. On the agenda, we have a light breakfast, introductions, a walk-through of what will happen over the next week, and a first round of getting to know each other and your companies. We will have lunch together before heading out to the bus for the off-site at 1 PM.` },
-    { title:"Off-site", type:"anchor", start:"18 Sep, 13:00", end:"20 Sep, 13:00", loc:"Uus-Meremäe Nature &amp; Golf Resort", blurb:`A two-night offsite in the Estonian countryside, bringing together the Evolve team and all participating companies. We're spending the weekend somewhere pretty special: the Bolt founders' family-run getaway, for a proper stretch of time together to connect, unwind, and set the tone for the sprint ahead. 💚 More info on the agenda and room distribution on arrival.<br><br>PS! Have your sports clothes with you: there's some running, padel and table tennis waiting! 🏃 🏓 🏅` },
+    { title:"Off-site", type:"anchor", start:"18 Sep, 1 PM", end:"20 Sep, 1 PM", loc:"Uus-Meremäe Nature &amp; Golf Resort", blurb:`A two-night offsite in the Estonian countryside, bringing together the Evolve team and all participating companies. We're spending the weekend somewhere pretty special: the Bolt founders' family-run getaway, for a proper stretch of time together to connect, unwind, and set the tone for the sprint ahead. 💚 More info on the agenda and room distribution on arrival.<br><br>PS! Have your sports clothes with you: there's some running, padel and table tennis waiting! 🏃 🏓 🏅` },
   ]},
   { date:"2026-09-21", dow:"Mon", title:"Day One", sessions:[
     { title:"Welcome to Workland", type:"anchor", start:"08:30", end:"09:00", loc:"Workland Vabaduse", blurb:`Welcome to Workland and the official kickoff for the Sprint week. 👋 Welcomed in by Eva and Indrek, our amazing hosts and partners for the week. A quick tour of the space and a walk-through of how the days ahead will look.` },
@@ -441,6 +441,9 @@ const rail = document.getElementById('rail');
 const days = document.getElementById('days');
 const todayISO = new Date().toISOString().slice(0,10);
 const clean = t => (t||'').replace(/[\u{1F300}-\u{1FAFF}\u{1F1E6}-\u{1F1FF}\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]/gu,'').replace(/ {2,}/g,' ').trim();
+const to12 = t => { const [H,M]=t.split(':').map(Number); const mer=H<12?'AM':'PM'; let h=H%12; if(h===0)h=12; return {l: M?`${h}:${String(M).padStart(2,'0')}`:`${h}`, mer}; };
+const runtime = (s,e) => { const isT=x=>/^\d{1,2}:\d{2}$/.test(x); if(isT(s)&&isT(e)){ const a=to12(s),b=to12(e); return a.mer===b.mer?`${a.l}\u2013${b.l} ${a.mer}`:`${a.l} ${a.mer} \u2013 ${b.l} ${b.mer}`; } return `${s} \u2013 ${e}`; };
+const CAL_NEW = "https://calendar.google.com/calendar/u/0/newembed?src=c_577eaaa67f6880d16c00e07947b31130928326fa41fcd18f2cbb2b51533440b7@group.calendar.google.com&amp;ctz=Europe/Stockholm";
 
 SPRINT.forEach((d,i)=>{
   const num = d.date.slice(8,10);
@@ -462,8 +465,10 @@ SPRINT.forEach((d,i)=>{
     const cls = `session ${s.type||''}`.trim();
     const tag = s.mandatory ? `<span class="s-tag">Mandatory</span>` : '';
     const bits = [];
-    if(s.start) bits.push(`<p class="s-line"><b>Run time:</b> ${s.start}–${s.end}</p>`);
-    if(s.loc)   bits.push(`<p class="s-line"><b>Location:</b> ${s.loc}</p>`);
+    if(s.start) bits.push(`<p class="s-line"><b>Run time:</b> ${runtime(s.start,s.end)}</p>`);
+    bits.push(s.loc
+      ? `<p class="s-line"><b>Location:</b> ${s.loc}</p>`
+      : `<p class="s-line"><b>Location:</b> <a href="${CAL_NEW}" target="_blank" rel="noopener noreferrer">In the calendar</a></p>`);
     if(s.blurb) bits.push(`<div class="s-blurb">${clean(s.blurb)}</div>`);
     if(bits.length){
       return `<details class="${cls}">
