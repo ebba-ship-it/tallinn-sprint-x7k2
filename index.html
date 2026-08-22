@@ -43,7 +43,8 @@
   .glimpse .chapter-title{color:#fff}
   .schedule .chapter-title{margin-bottom:16px}
   .cal-copy{margin:0 0 8px;font-size:13.5px;color:var(--mute);font-weight:400;line-height:1.55;max-width:64ch}
-  .cal-copy .red{color:#D23B2B;font-weight:600}
+  .cal-copy .red{color:#D23B2B;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  .cal-copy .red:hover{color:#a92e20}
   .cal-sub{margin:0 0 14px;font-size:14px}
   .tz-note{margin:0 0 30px;font-size:13px;color:var(--mute);max-width:60ch;line-height:1.5}
   .cal-sub a{color:var(--ink);text-underline-offset:3px}
@@ -182,7 +183,7 @@
   }
   .roster-row:hover .co-pop{opacity:1;visibility:visible}
   .roster .c-cat{display:block;font-size:13px;color:var(--mute);margin-top:6px}
-  .roster .c-founders{display:block;font-size:13px;margin-top:6px;overflow-wrap:anywhere}
+  .roster .c-founders{display:block;position:relative;z-index:40;font-size:13px;margin-top:6px;overflow-wrap:anywhere}
   .roster a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
   .roster a.co-url{color:var(--mute)}
   .roster a:hover{color:var(--live)}
@@ -240,8 +241,7 @@
   <div class="wrap">
     <p class="section-label">The Week</p>
     <h2 class="chapter-title">The Schedule</h2>
-    <p class="cal-copy"><span class="red">Subscribe</span> to the Sprint calendar to add the full Tallinn Sprint schedule to your own. You'll also see meetings with your GP leads and sidekicks, 1:1 advisory sessions, and a few fun bits we'll run for marketing appear in the calendar along the way.</p>
-    <p class="cal-sub"><a href="https://calendar.google.com/calendar/embed?src=c_577eaaa67f6880d16c00e07947b31130928326fa41fcd18f2cbb2b51533440b7%40group.calendar.google.com&amp;ctz=Europe%2FStockholm" target="_blank" rel="noopener noreferrer">Add to your calendar ↗</a></p>
+    <p class="cal-copy"><a class="red" href="https://calendar.google.com/calendar/embed?src=c_577eaaa67f6880d16c00e07947b31130928326fa41fcd18f2cbb2b51533440b7%40group.calendar.google.com&amp;ctz=Europe%2FStockholm" target="_blank" rel="noopener noreferrer">Subscribe</a> to the Sprint calendar to add the full Tallinn Sprint schedule to your own. You'll also see meetings with your GP leads and sidekicks, 1:1 advisory sessions, and a few fun bits we'll run for marketing appear in the calendar along the way.</p>
     <p class="tz-note">Tap any session for run time, location and details. All times shown in Tallinn time (Europe/Tallinn).</p>
   </div>
   <nav class="rail" aria-label="Jump to day">
@@ -322,7 +322,7 @@
 
 <section class="roster">
   <div class="wrap">
-    <p class="section-label">The Cohort</p>
+    <p class="section-label">Participating Companies</p>
     <h2 class="chapter-title">Who's Joining</h2>
     <div class="roster-table">
       <div class="roster-head">
@@ -409,7 +409,7 @@ const SPRINT = [
     { title:"Off-site", type:"anchor", start:"18 Sep, 1 PM", end:"20 Sep, 1 PM", loc:"Uus-Meremäe Nature &amp; Golf Resort", blurb:`A two-night offsite in the Estonian countryside, bringing together the Evolve team and all participating companies. We're spending the weekend somewhere pretty special: the Bolt founders' family-run getaway, for a proper stretch of time together to connect, unwind, and set the tone for the sprint ahead. 💚 More info on the agenda and room distribution on arrival.<br><br>PS! Have your sports clothes with you: there's some running, padel and table tennis waiting! 🏃 🏓 🏅` },
   ]},
   { date:"2026-09-19", dow:"Sat", title:"Off-site", sessions:[
-    { title:"At the off-site", loc:"Uus-Meremäe Nature &amp; Golf Resort", blurb:`A full day at the retreat with the whole cohort. See Thursday for the off-site details — more on the agenda and room distribution on arrival.` },
+    { title:"At the off-site", loc:"Uus-Meremäe Nature &amp; Golf Resort", blurb:`A full day at the retreat with all the participating companies. See Thursday for the off-site details — more on the agenda and room distribution on arrival.` },
   ]},
   { date:"2026-09-20", dow:"Sun", title:"Off-site", sessions:[
     { title:"Off-site, then travel back to Tallinn", loc:"Uus-Meremäe Nature &amp; Golf Resort", blurb:`Morning at the retreat, then we head back to Tallinn around 1 PM.` },
