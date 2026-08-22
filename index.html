@@ -41,11 +41,19 @@
   .glimpse .section-label{color:rgba(255,255,255,.6)}
   .chapter-title{font-size:clamp(36px,8.5vw,76px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:0 0 40px}
   .glimpse .chapter-title{color:#fff}
-  .schedule .chapter-title{margin-bottom:16px}
-  .cal-copy{margin:0 0 14px;font-size:14px;color:#D23B2B;font-weight:500;line-height:1.55;max-width:60ch}
-  .cal-sub{margin:0 0 40px;font-size:14px}
-  .cal-sub a{color:var(--ink);text-underline-offset:3px}
-  .cal-sub a:hover{color:var(--live)}
+  .schedule .chapter-title{margin-bottom:10px}
+  .tz-note{margin:0 0 30px;font-size:13px;color:var(--mute);max-width:60ch;line-height:1.5}
+  .cal-callout{padding:60px 0;border-bottom:1px solid var(--rule)}
+  .cc-head{font-size:clamp(22px,4.6vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.12;color:#D23B2B;margin:0 0 14px}
+  .cc-body{font-size:15px;color:#3a3a3a;line-height:1.6;max-width:64ch;margin:0 0 18px}
+  .cc-link a{color:var(--ink);font-size:15px;text-underline-offset:3px}
+  .cc-link a:hover{color:var(--live)}
+
+  /* ---------- ecosystem art (Norrsken pillars) ---------- */
+  .ecosystem{background:#000;padding:48px 0}
+  .eco-scroll{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+  .eco-scroll::-webkit-scrollbar{display:none}
+  .eco-art{display:block;height:auto;width:100%;min-width:740px;max-width:1000px;margin:0 auto}
 
   /* ---------- top utility row + masthead ---------- */
   .utilrow{display:flex;justify-content:flex-end;align-items:baseline;gap:14px;padding:16px 0 0}
@@ -128,6 +136,12 @@
   .session .desc ul{margin:8px 0 0;padding-left:18px}
   .session .desc li{margin:4px 0}
   .session.soft .desc{color:var(--mute)}
+  .session .s-line{font-size:13px;color:var(--mute);margin:0 0 4px}
+  .session .s-line b{font-weight:600;color:var(--ink)}
+  .session .s-blurb{font-size:14px;color:#3a3a3a;line-height:1.55;max-width:68ch;margin-top:12px}
+  .session .s-blurb a{color:var(--ink);text-underline-offset:2px}
+  .session.soft .s-blurb{color:var(--mute)}
+  .session .s-tag{display:inline-block;background:#D23B2B;color:#fff;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;margin-left:10px;vertical-align:middle}
 
   /* ---------- practicalities (own page) ---------- */
   .practical{padding:110px 0;min-height:100vh;min-height:100svh}
@@ -162,9 +176,17 @@
   .roster-row{border-top:1px solid var(--rule);padding:16px 0;transition:transform .18s ease;transform-origin:left center}
   .roster-row:first-of-type{border-top:1px solid var(--ink)}
   .roster-row:hover{transform:scale(1.02)}
-  .roster .c-company{display:block}
+  .roster .c-company{display:block;position:relative}
   .roster .co{display:block;font-size:15px;font-weight:500}
   .roster .co-url{display:none}
+  .roster .co-pop{
+    position:absolute;left:0;top:calc(100% + 8px);z-index:30;
+    width:max-content;max-width:min(340px,78vw);
+    padding:13px 15px;font-size:13px;font-weight:500;line-height:1.45;
+    opacity:0;visibility:hidden;transform:translateY(-5px);pointer-events:none;
+    transition:opacity .16s ease,transform .16s ease,visibility .16s;
+  }
+  .roster-row:hover .co-pop,.roster .c-company:focus-within .co-pop{opacity:1;visibility:visible;transform:translateY(0)}
   .roster .c-cat{display:block;font-size:13px;color:var(--mute);margin-top:6px}
   .roster .c-founders{display:block;font-size:13px;margin-top:6px;overflow-wrap:anywhere}
   .roster a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
@@ -217,12 +239,36 @@
   </section>
 </div>
 
+<section class="cal-callout">
+  <div class="wrap">
+    <h2 class="cc-head">Subscribe to the Sprint calendar</h2>
+    <p class="cc-body">Add the full Tallinn Sprint schedule to your own calendar using this link. You'll also see meetings with your GP leads and sidekicks, 1:1 advisory sessions, and a few fun bits we'll run for marketing appear in the calendar along the way.</p>
+    <p class="cc-link"><a href="https://calendar.google.com/calendar/embed?src=c_577eaaa67f6880d16c00e07947b31130928326fa41fcd18f2cbb2b51533440b7%40group.calendar.google.com&amp;ctz=Europe%2FStockholm" target="_blank" rel="noopener noreferrer">Add to your calendar ↗</a></p>
+  </div>
+</section>
+
+<section class="ecosystem">
+  <div class="eco-scroll">
+    <svg class="eco-art" viewBox="0 0 1600 780" role="img" aria-label="The Norrsken Evolve ecosystem: community, capital, mentors, network, spotlight, talent, events">
+      <circle cx="470" cy="180" r="92" fill="#E9CEF2"/>
+      <g font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="27" font-weight="500" text-anchor="middle" dominant-baseline="middle">
+        <circle cx="172" cy="600" r="86" fill="#E4C7F1"/><text x="172" y="600" fill="#8f8f2e">COMMUNITY</text>
+        <circle cx="378" cy="584" r="92" fill="#FFFFFF"/><text x="378" y="584" fill="#E0402B">CAPITAL</text>
+        <circle cx="610" cy="612" r="86" fill="#DE5622"/><text x="610" y="612" fill="#6EAF3A">MENTORS</text>
+        <circle cx="848" cy="632" r="86" fill="#86F0C6"/><text x="848" y="632" fill="#C13AC1">NETWORK</text>
+        <circle cx="1048" cy="538" r="86" fill="#F2EC8A"/><text x="1048" y="538" fill="#2B4BE0">SPOTLIGHT</text>
+        <circle cx="1242" cy="646" r="82" fill="#3E82EA"/><text x="1242" y="646" fill="#E08A2B">TALENT</text>
+        <circle cx="1412" cy="496" r="80" fill="#A7A626"/><text x="1412" y="496" fill="#6EAF3A">EVENTS</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
 <section class="schedule">
   <div class="wrap">
     <p class="section-label">The Week</p>
     <h2 class="chapter-title">The Schedule</h2>
-    <p class="cal-copy">Please subscribe to the calendar to always stay up to date — it's where you'll find the location and time for every session.</p>
-    <p class="cal-sub"><a href="https://calendar.google.com/calendar/embed?src=c_577eaaa67f6880d16c00e07947b31130928326fa41fcd18f2cbb2b51533440b7%40group.calendar.google.com&amp;ctz=Europe%2FStockholm" target="_blank" rel="noopener noreferrer">Subscribe to the calendar ↗</a></p>
+    <p class="tz-note">Tap any session for run time, location and details. All times shown in Tallinn time (Europe/Tallinn).</p>
   </div>
   <nav class="rail" aria-label="Jump to day">
     <div class="wrap"><div class="rail-inner" id="rail"></div></div>
@@ -309,62 +355,62 @@
         <span>Company</span><span>Category</span><span>Founders</span>
       </div>
       <div class="roster-row">
-        <div class="c-company"><a class="co" href="https://atlaseuropa.ai" target="_blank" rel="noopener noreferrer">Elergi (prev. Atlas)</a><a class="co-url" href="https://atlaseuropa.ai" target="_blank" rel="noopener noreferrer">atlaseuropa.ai</a></div>
+        <div class="c-company"><a class="co" href="https://atlaseuropa.ai" target="_blank" rel="noopener noreferrer">Elergi (prev. Atlas)</a><a class="co-url" href="https://atlaseuropa.ai" target="_blank" rel="noopener noreferrer">atlaseuropa.ai</a><span class="co-pop" style="background:#E0561F;color:#fff">Elergi is the agentic power systems engineer: fixing the bottleneck on everything electric. Bringing connection times to the grid from years to minutes.</span></div>
         <div class="c-cat">Energy</div>
         <div class="c-founders"><a href="https://www.linkedin.com/in/thomas-atherton/" target="_blank" rel="noopener noreferrer">Thomas Atherton</a>, <a href="https://www.linkedin.com/in/tohlson/" target="_blank" rel="noopener noreferrer">Tomas Ohlson</a>, <a href="https://www.linkedin.com/in/hassbring/" target="_blank" rel="noopener noreferrer">Isak Hassbring</a></div>
       </div>
       <div class="roster-row">
-        <div class="c-company"><a class="co" href="https://infininode.com" target="_blank" rel="noopener noreferrer">Infininode Technologies AB</a><a class="co-url" href="https://infininode.com" target="_blank" rel="noopener noreferrer">infininode.com</a></div>
+        <div class="c-company"><a class="co" href="https://infininode.com" target="_blank" rel="noopener noreferrer">Infininode Technologies AB</a><a class="co-url" href="https://infininode.com" target="_blank" rel="noopener noreferrer">infininode.com</a><span class="co-pop" style="background:#3E82EA;color:#fff">InfiniNode makes advanced chips faster and more energy-efficient with high-performance interconnect technology that moves data between compute and memory more efficiently.</span></div>
         <div class="c-cat">AI Infrastructure</div>
         <div class="c-founders"><a href="https://www.linkedin.com/in/patrik-millsjo/" target="_blank" rel="noopener noreferrer">Patrik Millsjö</a></div>
       </div>
       <div class="roster-row">
-        <div class="c-company"><a class="co" href="https://everilabs.com" target="_blank" rel="noopener noreferrer">Everilabs</a><a class="co-url" href="https://everilabs.com" target="_blank" rel="noopener noreferrer">everilabs.com</a></div>
+        <div class="c-company"><a class="co" href="https://everilabs.com" target="_blank" rel="noopener noreferrer">Everilabs</a><a class="co-url" href="https://everilabs.com" target="_blank" rel="noopener noreferrer">everilabs.com</a><span class="co-pop" style="background:#86F0C6;color:#111">Everi Labs develops secure AI-powered platforms that streamline the reimbursement process for specialty clinics by automating documentation from intake and clinical encounters to claims submission.</span></div>
         <div class="c-cat">HealthTech</div>
         <div class="c-founders"><a href="https://www.linkedin.com/in/ludvig-fraenkel/" target="_blank" rel="noopener noreferrer">Ludvig Fraenkel</a>, <a href="https://www.linkedin.com/in/erik-dahlqvist1/" target="_blank" rel="noopener noreferrer">Erik Dahlqvist</a>, <a href="https://www.linkedin.com/in/chaitanya-katpatal/" target="_blank" rel="noopener noreferrer">Chaitanya Katpatal</a></div>
       </div>
       <div class="roster-row">
-        <div class="c-company"><a class="co" href="https://motion.one" target="_blank" rel="noopener noreferrer">Motion</a><a class="co-url" href="https://motion.one" target="_blank" rel="noopener noreferrer">motion.one</a></div>
+        <div class="c-company"><a class="co" href="https://motion.one" target="_blank" rel="noopener noreferrer">Motion</a><a class="co-url" href="https://motion.one" target="_blank" rel="noopener noreferrer">motion.one</a><span class="co-pop" style="background:#E4C7F1;color:#111">Europe's Humanoids-as-a-Service platform, deploying and managing humanoid robots on factory floors for a single monthly fee.</span></div>
         <div class="c-cat">Robotics</div>
         <div class="c-founders"><a href="https://www.linkedin.com/in/astvns/" target="_blank" rel="noopener noreferrer">Alexander Stevens</a></div>
       </div>
       <div class="roster-row">
-        <div class="c-company"><a class="co" href="https://whistlerobotics.com" target="_blank" rel="noopener noreferrer">Whistle Robotics</a><a class="co-url" href="https://whistlerobotics.com" target="_blank" rel="noopener noreferrer">whistlerobotics.com</a></div>
+        <div class="c-company"><a class="co" href="https://whistlerobotics.com" target="_blank" rel="noopener noreferrer">Whistle Robotics</a><a class="co-url" href="https://whistlerobotics.com" target="_blank" rel="noopener noreferrer">whistlerobotics.com</a><span class="co-pop" style="background:#F2EC8A;color:#111">Easy to buy and use robotics for SME manufacturing.</span></div>
         <div class="c-cat">Robotics</div>
         <div class="c-founders"><a href="https://www.linkedin.com/in/funchal/" target="_blank" rel="noopener noreferrer">Giovanni Funchal</a>, <a href="https://www.linkedin.com/in/peternbutler1/" target="_blank" rel="noopener noreferrer">Peter Butler</a></div>
       </div>
       <div class="roster-row">
-        <div class="c-company"><a class="co" href="https://leio.io" target="_blank" rel="noopener noreferrer">Leio</a><a class="co-url" href="https://leio.io" target="_blank" rel="noopener noreferrer">leio.io</a></div>
+        <div class="c-company"><a class="co" href="https://leio.io" target="_blank" rel="noopener noreferrer">Leio</a><a class="co-url" href="https://leio.io" target="_blank" rel="noopener noreferrer">leio.io</a><span class="co-pop" style="background:#7FC77A;color:#111">Leio is an AI supply planning assistant for food &amp; beverage manufacturers.</span></div>
         <div class="c-cat">FoodTech</div>
         <div class="c-founders"><a href="https://www.linkedin.com/in/melanierannula/" target="_blank" rel="noopener noreferrer">Melanie Rannula</a></div>
       </div>
       <div class="roster-row">
-        <div class="c-company"><a class="co" href="https://solinide.com" target="_blank" rel="noopener noreferrer">Solinide Photonics</a><a class="co-url" href="https://solinide.com" target="_blank" rel="noopener noreferrer">solinide.com</a></div>
+        <div class="c-company"><a class="co" href="https://solinide.com" target="_blank" rel="noopener noreferrer">Solinide Photonics</a><a class="co-url" href="https://solinide.com" target="_blank" rel="noopener noreferrer">solinide.com</a><span class="co-pop" style="background:#9FD8F0;color:#111">Solinide Photonics replaces the many lasers data centres rely on with a single compact device, so capacity can grow without multiplying hardware, space, power and cost.</span></div>
         <div class="c-cat">Photonics</div>
         <div class="c-founders"><a href="https://www.linkedin.com/in/marcello-girardi-0664a360/" target="_blank" rel="noopener noreferrer">Marcello Girardi</a></div>
       </div>
       <div class="roster-row">
-        <div class="c-company"><span class="co">Matter Machine</span></div>
+        <div class="c-company"><span class="co">Matter Machine</span><span class="co-pop" style="background:#A7A626;color:#111">Matter Machine carries out R&amp;D and technical consultancy in natural sciences and engineering.</span></div>
         <div class="c-cat">Materials, Minerals &amp; Chemicals</div>
         <div class="c-founders"><a href="https://www.linkedin.com/in/gordon-sanghera-2430861/" target="_blank" rel="noopener noreferrer">Gordon Sanghera</a></div>
       </div>
       <div class="roster-row">
-        <div class="c-company"><a class="co" href="https://volvetech.com" target="_blank" rel="noopener noreferrer">Volve Tech</a><a class="co-url" href="https://volvetech.com" target="_blank" rel="noopener noreferrer">volvetech.com</a></div>
+        <div class="c-company"><a class="co" href="https://volvetech.com" target="_blank" rel="noopener noreferrer">Volve Tech</a><a class="co-url" href="https://volvetech.com" target="_blank" rel="noopener noreferrer">volvetech.com</a><span class="co-pop" style="background:#E8503A;color:#fff">AI for construction management.</span></div>
         <div class="c-cat">Construction</div>
         <div class="c-founders"><a href="https://www.linkedin.com/in/hermanbjornsmith/" target="_blank" rel="noopener noreferrer">Herman Bjørn Smith</a>, <a href="https://www.linkedin.com/in/ajdovland/" target="_blank" rel="noopener noreferrer">Alf Jørgen Dovland</a>, <a href="https://www.linkedin.com/in/abyl-ikhsanov/" target="_blank" rel="noopener noreferrer">Abyl Ikhsanov</a></div>
       </div>
       <div class="roster-row">
-        <div class="c-company"><a class="co" href="https://theredmetalcompany.com" target="_blank" rel="noopener noreferrer">The Red Metal Company</a><a class="co-url" href="https://theredmetalcompany.com" target="_blank" rel="noopener noreferrer">theredmetalcompany.com</a></div>
+        <div class="c-company"><a class="co" href="https://theredmetalcompany.com" target="_blank" rel="noopener noreferrer">The Red Metal Company</a><a class="co-url" href="https://theredmetalcompany.com" target="_blank" rel="noopener noreferrer">theredmetalcompany.com</a><span class="co-pop" style="background:#C0392B;color:#fff">The Red Metal Company is developing a novel metal extraction method focused on deep deposits from 300m to 3km.</span></div>
         <div class="c-cat">Materials, Minerals &amp; Chemicals</div>
         <div class="c-founders"><a href="https://www.linkedin.com/in/hugo-leandri/" target="_blank" rel="noopener noreferrer">Hugo Leandri</a></div>
       </div>
       <div class="roster-row">
-        <div class="c-company"><span class="co">Nova Calyx</span></div>
+        <div class="c-company"><span class="co">Nova Calyx</span><span class="co-pop" style="background:#F0A6C6;color:#111">Nova Calyx produces the world's most valuable plant molecules in bioreactors, so they no longer have to be harvested from the wild.</span></div>
         <div class="c-cat">Biotech</div>
         <div class="c-founders"><a href="https://www.linkedin.com/in/daanluining/" target="_blank" rel="noopener noreferrer">Daan Luining</a>, <a href="https://www.linkedin.com/in/joseamadoblanco/" target="_blank" rel="noopener noreferrer">José Amado-Blanco</a></div>
       </div>
       <div class="roster-row">
-        <div class="c-company"><a class="co" href="https://holotraps.com" target="_blank" rel="noopener noreferrer">Holotraps</a><a class="co-url" href="https://holotraps.com" target="_blank" rel="noopener noreferrer">holotraps.com</a></div>
+        <div class="c-company"><a class="co" href="https://holotraps.com" target="_blank" rel="noopener noreferrer">Holotraps</a><a class="co-url" href="https://holotraps.com" target="_blank" rel="noopener noreferrer">holotraps.com</a><span class="co-pop" style="background:#B7B8F0;color:#111">Holotraps is developing hyperspectral holographic defence against stealth hypersonic systems.</span></div>
         <div class="c-cat">Deeptech</div>
         <div class="c-founders"><a href="https://www.linkedin.com/in/holotraps/" target="_blank" rel="noopener noreferrer">Ahsan Murtaza Memon</a>, <a href="https://www.linkedin.com/in/sibrendepreter/" target="_blank" rel="noopener noreferrer">Sibren De Preter</a></div>
       </div>
@@ -384,41 +430,37 @@
    "soft" = optional / social. Leave "theme" empty if not needed.
 ----------------------------------------------------------------*/
 const SPRINT = [
-  { date:"2026-09-17", dow:"Thu", title:"Arrival", sessions:[
-    { time:"", title:"Recommended arrival in Tallinn", type:"soft" },
-  ]},
-  { date:"2026-09-18", dow:"Fri", title:"Intro Day", sessions:[
-    { title:"Intro Day and Travel to Retreat", type:"anchor", desc:`<ul><li>Start: 10am</li><li>Location: <a href="https://www.yayaki.eu/" target="_blank" rel="noopener noreferrer">Yayaki House</a> (<a href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x46929357915c6f0d:0x78aa13fd4ffc23e0?sa=X&ved=1t:8290&ictx=111" target="_blank" rel="noopener noreferrer">Narva mnt 7b, 10117 Tallinn, Estonia</a>)</li><li>Travel to offsite @ 2pm</li></ul>` },
-  ]},
-  { date:"2026-09-19", dow:"Sat", title:"Retreat", sessions:[
-    { time:"", title:"Offsite retreat", type:"anchor", desc:`More information on arrival.` },
-  ]},
-  { date:"2026-09-20", dow:"Sun", title:"Retreat", sessions:[
-    { time:"", title:"Offsite retreat, then travel back to Tallinn", type:"anchor", desc:`More information on arrival.` },
+  { date:"2026-09-18", dow:"Thu", title:"Intro Day", sessions:[
+    { title:"Intro Day", type:"anchor", start:"10:00", end:"13:00", loc:"Yayaki House (Narva mnt 7b, 10117 Tallinn, Estonia)", blurb:`Welcome to Tallinn, and let's kick off the sprint! 🫶 Today marks the first day of the sprint. On the agenda, we have a light breakfast, introductions, a walk-through of what will happen over the next week, and a first round of getting to know each other and your companies. We will have lunch together before heading out to the bus for the off-site at 1 PM.` },
+    { title:"Off-site", type:"anchor", start:"18 Sep, 13:00", end:"20 Sep, 13:00", loc:"Uus-Meremäe Nature &amp; Golf Resort", blurb:`A two-night offsite in the Estonian countryside, bringing together the Evolve team and all participating companies. We're spending the weekend somewhere pretty special: the Bolt founders' family-run getaway, for a proper stretch of time together to connect, unwind, and set the tone for the sprint ahead. 💚 More info on the agenda and room distribution on arrival.<br><br>PS! Have your sports clothes with you: there's some running, padel and table tennis waiting! 🏃 🏓 🏅` },
   ]},
   { date:"2026-09-21", dow:"Mon", title:"Day One", sessions:[
-    { time:"07:30", title:"Welcome to Workland", type:"anchor", desc:`The official kickoff for the Sprint week. 👋<br><br>Welcomed in by Eva and Indrek, our hosts and partners for the week — a quick tour of the space and a walk-through of how the days ahead will look.` },
-    { time:"08:00", title:"Pitch Practice", desc:`Group session where you'll start developing the story you'll present on stage at Impact Week in Barcelona. ☀️<br><br>We're joined by <b>Daniel Goldberg</b>, CCO &amp; deputy CEO at Norrsken Foundation, who opens with a short lightning talk on how to make a classic pitch exciting and actually nail it — then sticks around to hear your pitches and jump in with feedback.<br><br>Getting better at how you talk about your company shapes whether people remember you, refer you, and back you.` },
-    { time:"13:00", title:"Reaching a $1B valuation: the inside story", desc:`A founder talk with Norrsken Evolve GP Alex, going behind the scenes of the early days of Planet Labs (now a ~$10B public company) — how to think about metrics when you're not a standard SaaS company, using other founders' journeys as benchmarks for your own.` },
+    { title:"Welcome to Workland", type:"anchor", start:"08:30", end:"09:00", loc:"Workland Vabaduse", blurb:`Welcome to Workland and the official kickoff for the Sprint week. 👋 Welcomed in by Eva and Indrek, our amazing hosts and partners for the week. A quick tour of the space and a walk-through of how the days ahead will look.` },
+    { title:"Pitch Practice", start:"09:00", end:"11:30", blurb:`Group session where you'll start developing the story you'll present on stage at Impact Week in Barcelona. ☀️ We're also joined by Daniel Goldberg, CCO &amp; deputy CEO at Norrsken Foundation, who'll open the morning with a short lightning talk on how to make a classical pitch exciting and actually nail it, then stick around to hear your pitches and jump in with feedback.<br><br>Getting better at how you talk about your company is a skill that matters more than founders think, and it shapes whether people remember you, refer you, and back you.` },
+    { title:"Group Dinner 🍴", start:"19:30", end:"21:30", loc:"Restaurant TBC", blurb:`One of the best parts of the sprint is the people in it. This evening is yours to organise: pick a spot, round everyone up, and make it happen. A relaxed dinner together and time to connect, where some of the best conversations often happen.` },
   ]},
   { date:"2026-09-22", dow:"Tue", title:"Day Two", sessions:[
-    { time:"08:00", title:"Disciplined Fundraising with Johan &amp; Rebecka", desc:`How we approach fundraising at Norrsken Evolve: the process, the timelines, and the mindset behind a disciplined raise — so the groundwork is laid long before you're in-market.<br><br>We believe getting this right early is one of the highest-leverage things a founder can do. 🙏` },
-    { time:"13:00", title:"Securing pre-sales before the product is ready", desc:`GP <a href="https://www.linkedin.com/in/alex-bakir" target="_blank" rel="noopener noreferrer">Alex Bakir</a> in conversation with <a href="https://www.linkedin.com/in/ahtiheinla/" target="_blank" rel="noopener noreferrer">Ahti Heinla</a>, co-founder, CEO and CTO of Starship Technologies, on winning commercial commitment in a hard, regulated market long before the product is fully ready.<ul><li>how pre-sales can show traction while you're still building the product</li><li>why early commitments are critical to move forward</li><li>selling something genuinely difficult — regulation, permits, long timelines</li><li>what worked, what didn't, and the lessons from the process</li></ul>` },
+    { title:"Disciplined Fundraising with Johan &amp; Rebecka", start:"09:00", end:"10:00", blurb:`Join us to hear how we approach fundraising at Norrsken Evolve: the process, the timelines, and the mindset behind a disciplined raise, so the groundwork is laid long before you're in-market. We believe getting this right early is one of the highest-leverage things a founder can do. 🙏` },
+    { title:"Recupere's Fundraising Story with Katie Marsh", start:"12:00", end:"13:00", blurb:`Join us for a discussion and Q&amp;A session with Katie Marsh, CEO &amp; Co-founder of Recupere Metals (2025 portfolio company). Recupere ran a disciplined fundraising process and closed a €5M seed round to help build a sovereign copper supply for Europe. In this session, Katie will walk you through what it took and how the process looked from the inside.<br><br>This session is part of the fundraising track, where you'll build the process, mindset, and tools to go out and raise.` },
+    { title:"Securing pre-sales before the product is ready", start:"14:00", end:"15:00", loc:"Workland Vabaduse", blurb:`Join GP Alex Bakir in conversation with Ahti Heinla, co-founder, CEO and CTO of Starship Technologies, about securing pre-sales before the product is ready. Drawing on the experience of building Starship from the ground up, Ahti shares how to win commercial commitment in a hard, regulated market long before the product is fully ready.` },
+    { title:"Dinner with Minister of Energy, Andres Sutt", start:"18:30", end:"20:00", blurb:`Join us for a dinner with Andres Sutt, Estonia's Minister of Energy and the Environment.` },
   ]},
   { date:"2026-09-23", dow:"Wed", title:"Day Three", sessions:[
-    { time:"07:30", title:"Breakfast with Sten Tamkivi (Skaala) &amp; Markus Villig (Bolt)", type:"anchor" },
-    { time:"11:00", title:"Lunch with Minister Erkki Keldo", desc:`A lunch with Erkki Keldo, Estonia's Minister of Economy and Industry.` },
-    { time:"13:00", title:"Theory of Change", type:"anchor", desc:`What's the actual impact your company provides? How are you measuring it? How are you communicating it to investors?<br><br>Hosted by GP Alex, this session helps you set an initial baseline and choose the KPIs you'll track and report going forward.<br><br>👉 Very few sessions during the sprint are mandatory — this is one of them. If you can't make it, please let us know.` },
+    { title:"Breakfast with Sten Tamkivi (Skaala) &amp; Markus Villig (Bolt)", type:"anchor", start:"08:30", end:"10:00", blurb:`Co-hosted with Skaala, our main partner on the ground for the sprint. 💜 A morning conversation with one of the two most influential tech figures in Estonia. Sten Tamkivi, partner at Plural and Skaala, sits down with Markus Villig, founder and CEO of Bolt, to unpack Markus's journey from a teenager with an idea to building one of Europe's most valuable companies.` },
+    { title:"Lunch with Minister Erkki Keldo", start:"12:00", end:"13:30", blurb:`Join us for a lunch with Erkki Keldo, Estonia's Minister of Economy and Industry.` },
+    { title:"Theory of Change", type:"anchor", mandatory:true, start:"14:00", end:"15:00", blurb:`What's the actual impact your company is providing? How are you measuring it? How are you communicating it to investors? Hosted by GP Alex, this session will help you set an initial baseline and choose the KPIs you'll track and report going forward.<br><br>Very few of the sessions during the sprint are mandatory, but this is one of them. If you can't make it, please let us know.` },
+    { title:"Group Dinner 🍴", start:"19:30", end:"21:30", loc:"Restaurant TBC", blurb:`One of the best parts of the sprint is the people in it. This evening is yours to organise: pick a spot, round everyone up, and make it happen. A relaxed dinner together and time to connect, where some of the best conversations often happen.` },
   ]},
   { date:"2026-09-24", dow:"Thu", title:"Day Four", sessions:[
-    { time:"08:00", title:"Breakfast &amp; Learn: the conference game plan", desc:`Ahead of Impact Week in Barcelona, Rebecka and Ebba break down how to actually get value from a conference and make the trip worth it. 🎯<br><br>Who to meet, how to come prepared, and how not to put investors off (yes, that's a real thing). Plus a live AI demo where you'll build your Impact Week hit list in real time — leave with a prompt bank and a plan.` },
-    { time:"11:00", title:"Stage Coaching with Berit Friman", type:"anchor", desc:`A very popular half-day workshop (11:00–14:00) on stage coaching, led by Berit Friman, CEO of Dale Carnegie. ⭐️<br><br>Berit has supported the Norrsken Evolve portfolio since the start, with extensive experience as a business coach and stage trainer. Everyone taking the stage in Barcelona 🇪🇸 is expected to join.` },
-    { time:"18:30", title:"Closing Dinner", type:"anchor", desc:`📍 TBA<br><br>As Nelly Furtado sang, all good things come to an end. 🫶 Time to celebrate this sprint and all the achievements and connections made — join us for the closing dinner.` },
+    { title:"Breakfast &amp; Learn: the conference game plan", start:"09:00", end:"10:00", blurb:`Ahead of Impact Week in Barcelona, Rebecka and Ebba from the Evolve team break down how to actually get value from a conference and make the trip worth it! 🎯 In this session, they'll cover who to meet, how to come prepared, and how not to put investors off (yes, that's a real thing). Plus, a live AI demo where you'll build your Impact Week hit list in real time. Leave with a prompt bank and a plan.` },
+    { title:"Stage Coaching with Berit Friman", type:"anchor", start:"12:00", end:"15:00", loc:"Tallinn (venue TBA)", blurb:`Join us for a very popular, half-day workshop focusing on Stage Coaching, led by Berit Friman, CEO of Dale Carnegie. ⭐️ Berit has been supporting the Norrsken Evolve portfolio companies since the start and has extensive experience as a business coach and stage trainer. All the people taking the stage in Barcelona 🇪🇸 are expected to join this workshop.` },
+    { title:"AW", type:"soft", start:"17:30", end:"19:00", blurb:`TBA` },
+    { title:"Closing Dinner", type:"anchor", start:"19:30", end:"21:30", loc:"TBA", blurb:`As Nelly Furtado sang, all good things come to an end. 🫶 Time to celebrate this sprint and all the amazing achievements and connections made! Join us for the closing dinner.` },
   ]},
   { date:"2026-09-25", dow:"Fri", title:"Day Five", sessions:[
-    { title:"Run with Siim", desc:`Our resident runner Siim takes you on an easy 45-minute jog around the city — the best way to see Tallinn and kick-start your day. Relaxed tempo, all levels welcome. Just show up in your running shoes.` },
-    { time:"08:00", title:"Pitch Practice", desc:`Group session where you'll keep developing the story you'll present on stage at Impact Week in Barcelona. ☀️` },
-    { time:"11:00", title:"Deep Tech Lunch", desc:`A curated lunch with some of the sharpest founders, operators, and investors building in deep tech — a chance to make real connections and find the ones worth knowing.<br><br>Separate registration via Luma. We'll share the guest list, including the VCs attending, beforehand so you can come prepared. ☀️` },
+    { title:"Run with Siim 🏃", start:"07:30", end:"08:15", loc:"Meeting point TBA", blurb:`Our resident runner Siim takes you on an easy 45-minute jog around the city, the best way to see Tallinn and kick-start your day. Relaxed tempo, all levels welcome. Just show up in your running shoes.` },
+    { title:"Pitch Practice", start:"09:00", end:"11:00", blurb:`Group session where you'll start developing the story you'll present on stage at Impact Week in Barcelona. ☀️ Getting better at how you talk about your company is a skill that matters more than founders think, and it shapes whether people remember you, refer you, and back you.` },
+    { title:"Deep Tech Lunch 🍴", start:"12:00", end:"14:00", loc:"TBA", blurb:`A curated lunch with some of the sharpest founders, operators, and investors building in deep tech. A chance to meet people genuinely working at the frontier, make real connections, and find the ones worth knowing. Separate registration via Luma. ☀️ We'll share the guest list, including the VCs attending, beforehand so you can come prepared.` },
   ]},
 ];
 
@@ -426,6 +468,7 @@ const MONTH = "Sep";
 const rail = document.getElementById('rail');
 const days = document.getElementById('days');
 const todayISO = new Date().toISOString().slice(0,10);
+const clean = t => (t||'').replace(/[\u{1F300}-\u{1FAFF}\u{1F1E6}-\u{1F1FF}\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]/gu,'').replace(/ {2,}/g,' ').trim();
 
 SPRINT.forEach((d,i)=>{
   const num = d.date.slice(8,10);
@@ -445,13 +488,18 @@ SPRINT.forEach((d,i)=>{
   sec.className='day'; sec.id=id;
   const rows = d.sessions.map(s=>{
     const cls = `session ${s.type||''}`.trim();
-    if(s.desc){
+    const tag = s.mandatory ? `<span class="s-tag">Mandatory</span>` : '';
+    const bits = [];
+    if(s.start) bits.push(`<p class="s-line"><b>Run time:</b> ${s.start}–${s.end}</p>`);
+    if(s.loc)   bits.push(`<p class="s-line"><b>Location:</b> ${s.loc}</p>`);
+    if(s.blurb) bits.push(`<div class="s-blurb">${clean(s.blurb)}</div>`);
+    if(bits.length){
       return `<details class="${cls}">
-      <summary><span class="title">${s.title}</span><span class="s-toggle" aria-hidden="true"></span></summary>
-      <div class="desc">${s.desc}</div>
+      <summary><span class="title">${clean(s.title)}${tag}</span><span class="s-toggle" aria-hidden="true"></span></summary>
+      <div class="desc">${bits.join('')}</div>
     </details>`;
     }
-    return `<div class="${cls} no-toggle"><span class="title">${s.title}</span></div>`;
+    return `<div class="${cls} no-toggle"><span class="title">${clean(s.title)}${tag}</span></div>`;
   }).join('');
   sec.innerHTML = `
     <div class="day-head">
