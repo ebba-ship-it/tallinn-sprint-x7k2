@@ -41,20 +41,12 @@
   .glimpse .section-label{color:rgba(255,255,255,.6)}
   .chapter-title{font-size:clamp(36px,8.5vw,76px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:0 0 40px}
   .glimpse .chapter-title{color:#fff}
-  .schedule .chapter-title{margin-bottom:10px}
+  .schedule .chapter-title{margin-bottom:16px}
+  .cal-copy{margin:0 0 12px;font-size:14.5px;color:#D23B2B;font-weight:500;line-height:1.55;max-width:64ch}
+  .cal-sub{margin:0 0 22px;font-size:14px}
+  .cal-sub a{color:var(--ink);text-underline-offset:3px}
+  .cal-sub a:hover{color:var(--live)}
   .tz-note{margin:0 0 30px;font-size:13px;color:var(--mute);max-width:60ch;line-height:1.5}
-  .cal-callout{padding:60px 0;border-bottom:1px solid var(--rule)}
-  .cc-head{font-size:clamp(22px,4.6vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.12;color:#D23B2B;margin:0 0 14px}
-  .cc-body{font-size:15px;color:#3a3a3a;line-height:1.6;max-width:64ch;margin:0 0 18px}
-  .cc-link a{color:var(--ink);font-size:15px;text-underline-offset:3px}
-  .cc-link a:hover{color:var(--live)}
-
-  /* ---------- ecosystem art (Norrsken pillars) ---------- */
-  .ecosystem{background:#000;padding:48px 0}
-  .eco-scroll{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
-  .eco-scroll::-webkit-scrollbar{display:none}
-  .eco-art{display:block;height:auto;width:100%;min-width:740px;max-width:1000px;margin:0 auto}
-
   /* ---------- top utility row + masthead ---------- */
   .utilrow{display:flex;justify-content:flex-end;align-items:baseline;gap:14px;padding:16px 0 0}
   .utilrow .util{font-size:11px;letter-spacing:.01em;color:var(--mute)}
@@ -186,7 +178,7 @@
     opacity:0;visibility:hidden;transform:translateY(-5px);pointer-events:none;
     transition:opacity .16s ease,transform .16s ease,visibility .16s;
   }
-  .roster-row:hover .co-pop,.roster .c-company:focus-within .co-pop{opacity:1;visibility:visible;transform:translateY(0)}
+  .roster-row:hover .co-pop{opacity:1;visibility:visible;transform:translateY(0)}
   .roster .c-cat{display:block;font-size:13px;color:var(--mute);margin-top:6px}
   .roster .c-founders{display:block;font-size:13px;margin-top:6px;overflow-wrap:anywhere}
   .roster a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
@@ -239,35 +231,12 @@
   </section>
 </div>
 
-<section class="cal-callout">
-  <div class="wrap">
-    <h2 class="cc-head">Subscribe to the Sprint calendar</h2>
-    <p class="cc-body">Add the full Tallinn Sprint schedule to your own calendar using this link. You'll also see meetings with your GP leads and sidekicks, 1:1 advisory sessions, and a few fun bits we'll run for marketing appear in the calendar along the way.</p>
-    <p class="cc-link"><a href="https://calendar.google.com/calendar/embed?src=c_577eaaa67f6880d16c00e07947b31130928326fa41fcd18f2cbb2b51533440b7%40group.calendar.google.com&amp;ctz=Europe%2FStockholm" target="_blank" rel="noopener noreferrer">Add to your calendar ↗</a></p>
-  </div>
-</section>
-
-<section class="ecosystem">
-  <div class="eco-scroll">
-    <svg class="eco-art" viewBox="0 0 1600 780" role="img" aria-label="The Norrsken Evolve ecosystem: community, capital, mentors, network, spotlight, talent, events">
-      <circle cx="470" cy="180" r="92" fill="#E9CEF2"/>
-      <g font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="27" font-weight="500" text-anchor="middle" dominant-baseline="middle">
-        <circle cx="172" cy="600" r="86" fill="#E4C7F1"/><text x="172" y="600" fill="#8f8f2e">COMMUNITY</text>
-        <circle cx="378" cy="584" r="92" fill="#FFFFFF"/><text x="378" y="584" fill="#E0402B">CAPITAL</text>
-        <circle cx="610" cy="612" r="86" fill="#DE5622"/><text x="610" y="612" fill="#6EAF3A">MENTORS</text>
-        <circle cx="848" cy="632" r="86" fill="#86F0C6"/><text x="848" y="632" fill="#C13AC1">NETWORK</text>
-        <circle cx="1048" cy="538" r="86" fill="#F2EC8A"/><text x="1048" y="538" fill="#2B4BE0">SPOTLIGHT</text>
-        <circle cx="1242" cy="646" r="82" fill="#3E82EA"/><text x="1242" y="646" fill="#E08A2B">TALENT</text>
-        <circle cx="1412" cy="496" r="80" fill="#A7A626"/><text x="1412" y="496" fill="#6EAF3A">EVENTS</text>
-      </g>
-    </svg>
-  </div>
-</section>
-
 <section class="schedule">
   <div class="wrap">
     <p class="section-label">The Week</p>
     <h2 class="chapter-title">The Schedule</h2>
+    <p class="cal-copy">Subscribe to the Sprint calendar to add the full Tallinn Sprint schedule to your own. You'll also see meetings with your GP leads and sidekicks, 1:1 advisory sessions, and a few fun bits we'll run for marketing appear in the calendar along the way.</p>
+    <p class="cal-sub"><a href="https://calendar.google.com/calendar/embed?src=c_577eaaa67f6880d16c00e07947b31130928326fa41fcd18f2cbb2b51533440b7%40group.calendar.google.com&amp;ctz=Europe%2FStockholm" target="_blank" rel="noopener noreferrer">Add to your calendar ↗</a></p>
     <p class="tz-note">Tap any session for run time, location and details. All times shown in Tallinn time (Europe/Tallinn).</p>
   </div>
   <nav class="rail" aria-label="Jump to day">
