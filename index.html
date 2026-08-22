@@ -42,11 +42,12 @@
   .chapter-title{font-size:clamp(36px,8.5vw,76px);font-weight:700;letter-spacing:-.03em;line-height:1;margin:0 0 40px}
   .glimpse .chapter-title{color:#fff}
   .schedule .chapter-title{margin-bottom:16px}
-  .cal-copy{margin:0 0 12px;font-size:14.5px;color:#D23B2B;font-weight:500;line-height:1.55;max-width:64ch}
-  .cal-sub{margin:0 0 22px;font-size:14px}
+  .cal-copy{margin:0 0 10px;font-size:13.5px;color:var(--mute);font-weight:400;line-height:1.55;max-width:64ch}
+  .cal-copy .red{color:#D23B2B;font-weight:600}
+  .tz-note{margin:0 0 12px;font-size:13px;color:var(--mute);max-width:60ch;line-height:1.5}
+  .cal-sub{margin:0 0 30px;font-size:14px}
   .cal-sub a{color:var(--ink);text-underline-offset:3px}
   .cal-sub a:hover{color:var(--live)}
-  .tz-note{margin:0 0 30px;font-size:13px;color:var(--mute);max-width:60ch;line-height:1.5}
   /* ---------- top utility row + masthead ---------- */
   .utilrow{display:flex;justify-content:flex-end;align-items:baseline;gap:14px;padding:16px 0 0}
   .utilrow .util{font-size:11px;letter-spacing:.01em;color:var(--mute)}
@@ -155,30 +156,31 @@
   .tile .role{display:block;font-size:11px;color:#9a9a9a;margin-top:3px}
 
   /* ---------- external speakers list (on dark) ---------- */
-  .speaker-row{border-top:1px solid rgba(255,255,255,.18);padding:15px 0}
-  .speaker-row:first-of-type{border-top:1px solid rgba(255,255,255,.5)}
-  .speaker-row .s-name{display:block;font-size:16px;font-weight:600}
-  .speaker-row .s-name a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:rgba(255,255,255,.35)}
-  .speaker-row .s-name a:hover{text-decoration-color:var(--live);color:var(--live)}
-  .speaker-row .s-role{display:block;font-size:13px;color:#9a9a9a;margin-top:3px}
+  .ptile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .ptile{position:relative;aspect-ratio:1/1;overflow:hidden;background:#161616;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .ptile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+  .ptile-cap{position:absolute;left:10px;bottom:10px;z-index:2;max-width:calc(100% - 20px);background:rgba(0,0,0,.82);padding:9px 12px;opacity:0;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease;pointer-events:none}
+  .ptile:hover .ptile-cap,.ptile.show .ptile-cap{opacity:1;transform:translateY(0);pointer-events:auto}
+  .ptile .pname{display:block;color:#fff;font-weight:600;font-size:14px;line-height:1.2;text-decoration:none}
+  .ptile .pname:hover{text-decoration:underline}
+  .ptile .prole{display:block;color:#eaeaea;font-size:11.5px;line-height:1.3;margin-top:3px}
 
   /* ---------- who's joining (reference roster) ---------- */
   .roster{padding:96px 0}
   .roster-head{display:none}
-  .roster-row{border-top:1px solid var(--rule);padding:16px 0;transition:transform .18s ease;transform-origin:left center}
+  .roster-row{position:relative;border-top:1px solid var(--rule);padding:16px 0}
   .roster-row:first-of-type{border-top:1px solid var(--ink)}
-  .roster-row:hover{transform:scale(1.02)}
-  .roster .c-company{display:block;position:relative}
+  .roster .c-company{display:block}
   .roster .co{display:block;font-size:15px;font-weight:500}
   .roster .co-url{display:none}
   .roster .co-pop{
-    position:absolute;left:0;top:calc(100% + 8px);z-index:30;
-    width:max-content;max-width:min(340px,78vw);
-    padding:13px 15px;font-size:13px;font-weight:500;line-height:1.45;
-    opacity:0;visibility:hidden;transform:translateY(-5px);pointer-events:none;
-    transition:opacity .16s ease,transform .16s ease,visibility .16s;
+    position:absolute;top:0;left:0;right:0;min-height:100%;z-index:30;
+    display:flex;align-items:center;
+    padding:14px 16px;font-size:13.5px;font-weight:500;line-height:1.4;
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .15s ease,visibility .15s;
   }
-  .roster-row:hover .co-pop{opacity:1;visibility:visible;transform:translateY(0)}
+  .roster-row:hover .co-pop{opacity:1;visibility:visible}
   .roster .c-cat{display:block;font-size:13px;color:var(--mute);margin-top:6px}
   .roster .c-founders{display:block;font-size:13px;margin-top:6px;overflow-wrap:anywhere}
   .roster a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
@@ -195,6 +197,7 @@
     .info-grid{grid-template-columns:repeat(3,1fr);gap:36px}
     .day-btn{height:92px;padding:12px 12px 14px}
     .glimpse-grid{grid-template-columns:repeat(4,1fr);gap:32px 24px}
+    .ptile-grid{grid-template-columns:repeat(4,1fr);gap:16px}
     .schedule{padding:150px 0}
     .glimpse,.practical{padding:150px 0}
     .roster{padding:150px 0}
@@ -235,9 +238,9 @@
   <div class="wrap">
     <p class="section-label">The Week</p>
     <h2 class="chapter-title">The Schedule</h2>
-    <p class="cal-copy">Subscribe to the Sprint calendar to add the full Tallinn Sprint schedule to your own. You'll also see meetings with your GP leads and sidekicks, 1:1 advisory sessions, and a few fun bits we'll run for marketing appear in the calendar along the way.</p>
-    <p class="cal-sub"><a href="https://calendar.google.com/calendar/embed?src=c_577eaaa67f6880d16c00e07947b31130928326fa41fcd18f2cbb2b51533440b7%40group.calendar.google.com&amp;ctz=Europe%2FStockholm" target="_blank" rel="noopener noreferrer">Add to your calendar ↗</a></p>
+    <p class="cal-copy"><span class="red">Subscribe</span> to the Sprint calendar to add the full Tallinn Sprint schedule to your own. You'll also see meetings with your GP leads and sidekicks, 1:1 advisory sessions, and a few fun bits we'll run for marketing appear in the calendar along the way.</p>
     <p class="tz-note">Tap any session for run time, location and details. All times shown in Tallinn time (Europe/Tallinn).</p>
+    <p class="cal-sub"><a href="https://calendar.google.com/calendar/embed?src=c_577eaaa67f6880d16c00e07947b31130928326fa41fcd18f2cbb2b51533440b7%40group.calendar.google.com&amp;ctz=Europe%2FStockholm" target="_blank" rel="noopener noreferrer">Add to your calendar ↗</a></p>
   </div>
   <nav class="rail" aria-label="Jump to day">
     <div class="wrap"><div class="rail-inner" id="rail"></div></div>
@@ -249,51 +252,51 @@
   <div class="wrap">
     <p class="section-label">The Line-up</p>
     <h2 class="chapter-title">People Hosting Sessions</h2>
-    <div class="speaker-list">
-      <div class="speaker-row">
-        <span class="s-name"><a href="https://www.linkedin.com/in/danielg0ldberg/" target="_blank" rel="noopener noreferrer">Daniel Goldberg</a></span>
-        <span class="s-role">CCO &amp; deputy CEO at Norrsken Foundation</span>
-      </div>
-      <div class="speaker-row">
-        <span class="s-name"><a href="https://www.linkedin.com/in/katie-marsh-b5717169/" target="_blank" rel="noopener noreferrer">Katie Marsh</a></span>
-        <span class="s-role">CEO &amp; Co-founder of Recupere Metals</span>
-      </div>
-      <div class="speaker-row">
-        <span class="s-name"><a href="https://www.linkedin.com/in/ahtiheinla/" target="_blank" rel="noopener noreferrer">Ahti Heinla</a></span>
-        <span class="s-role">Co-founder, CEO and CTO of Starship Technologies</span>
-      </div>
-      <div class="speaker-row">
-        <span class="s-name"><a href="https://www.linkedin.com/in/andres-sutt/" target="_blank" rel="noopener noreferrer">Andres Sutt</a></span>
-        <span class="s-role">Minister of Energy and Environment of Estonia</span>
-      </div>
-      <div class="speaker-row">
-        <span class="s-name"><a href="https://www.linkedin.com/in/stentamkivi/" target="_blank" rel="noopener noreferrer">Sten Tamkivi</a></span>
-        <span class="s-role">Partner at Skaala &amp; Plural</span>
-      </div>
-      <div class="speaker-row">
-        <span class="s-name"><a href="https://www.linkedin.com/in/markusvillig/" target="_blank" rel="noopener noreferrer">Markus Villig</a></span>
-        <span class="s-role">Founder &amp; CEO of Bolt</span>
-      </div>
-      <div class="speaker-row">
-        <span class="s-name"><a href="https://www.linkedin.com/in/erkki-keldo/" target="_blank" rel="noopener noreferrer">Erki Keldo</a></span>
-        <span class="s-role">Minister of Economy and Industry of Estonia</span>
-      </div>
-      <div class="speaker-row">
-        <span class="s-name"><a href="https://www.linkedin.com/in/berit-friman-695317a/" target="_blank" rel="noopener noreferrer">Berit Friman</a></span>
-        <span class="s-role">CEO of Dale Carnegie</span>
-      </div>
-      <div class="speaker-row">
-        <span class="s-name"><a href="https://www.linkedin.com/in/taavethinrikus/" target="_blank" rel="noopener noreferrer">Taavet Hinrikus</a></span>
-        <span class="s-role">Partner at Skaala &amp; Plural</span>
-      </div>
-      <div class="speaker-row">
-        <span class="s-name"><a href="https://www.linkedin.com/in/hugorauch/" target="_blank" rel="noopener noreferrer">Hugo Rauch</a></span>
-        <span class="s-role">Host of New Wave</span>
-      </div>
-      <div class="speaker-row">
-        <span class="s-name"><a href="https://www.linkedin.com/in/tzatterstrom/" target="_blank" rel="noopener noreferrer">Theo Zätterström</a></span>
-        <span class="s-role">Advisor at Norrsken Evolve</span>
-      </div>
+    <div class="ptile-grid">
+      <figure class="ptile">
+        <img src="assets/goldberg.jpg" alt="Daniel Goldberg" onerror="this.remove()">
+        <figcaption class="ptile-cap"><a class="pname" href="https://www.linkedin.com/in/danielg0ldberg/" target="_blank" rel="noopener noreferrer">Daniel Goldberg</a><span class="prole">CCO &amp; deputy CEO at Norrsken Foundation</span></figcaption>
+      </figure>
+      <figure class="ptile">
+        <img src="assets/marsh.jpg" alt="Katie Marsh" onerror="this.remove()">
+        <figcaption class="ptile-cap"><a class="pname" href="https://www.linkedin.com/in/katie-marsh-b5717169/" target="_blank" rel="noopener noreferrer">Katie Marsh</a><span class="prole">CEO &amp; Co-founder of Recupere Metals</span></figcaption>
+      </figure>
+      <figure class="ptile">
+        <img src="assets/heinla.jpg" alt="Ahti Heinla" onerror="this.remove()">
+        <figcaption class="ptile-cap"><a class="pname" href="https://www.linkedin.com/in/ahtiheinla/" target="_blank" rel="noopener noreferrer">Ahti Heinla</a><span class="prole">Co-founder, CEO and CTO of Starship Technologies</span></figcaption>
+      </figure>
+      <figure class="ptile">
+        <img src="assets/sutt.jpg" alt="Andres Sutt" onerror="this.remove()">
+        <figcaption class="ptile-cap"><a class="pname" href="https://www.linkedin.com/in/andres-sutt/" target="_blank" rel="noopener noreferrer">Andres Sutt</a><span class="prole">Minister of Energy and Environment of Estonia</span></figcaption>
+      </figure>
+      <figure class="ptile">
+        <img src="assets/tamkivi.jpg" alt="Sten Tamkivi" onerror="this.remove()">
+        <figcaption class="ptile-cap"><a class="pname" href="https://www.linkedin.com/in/stentamkivi/" target="_blank" rel="noopener noreferrer">Sten Tamkivi</a><span class="prole">Partner at Skaala &amp; Plural</span></figcaption>
+      </figure>
+      <figure class="ptile">
+        <img src="assets/markusvillig.jpg" alt="Markus Villig" onerror="this.remove()">
+        <figcaption class="ptile-cap"><a class="pname" href="https://www.linkedin.com/in/markusvillig/" target="_blank" rel="noopener noreferrer">Markus Villig</a><span class="prole">Founder &amp; CEO of Bolt</span></figcaption>
+      </figure>
+      <figure class="ptile">
+        <img src="assets/keldo.jpg" alt="Erki Keldo" onerror="this.remove()">
+        <figcaption class="ptile-cap"><a class="pname" href="https://www.linkedin.com/in/erkki-keldo/" target="_blank" rel="noopener noreferrer">Erki Keldo</a><span class="prole">Minister of Economy and Industry of Estonia</span></figcaption>
+      </figure>
+      <figure class="ptile">
+        <img src="assets/friman.jpg" alt="Berit Friman" onerror="this.remove()">
+        <figcaption class="ptile-cap"><a class="pname" href="https://www.linkedin.com/in/berit-friman-695317a/" target="_blank" rel="noopener noreferrer">Berit Friman</a><span class="prole">CEO of Dale Carnegie</span></figcaption>
+      </figure>
+      <figure class="ptile">
+        <img src="assets/hinrikus.jpg" alt="Taavet Hinrikus" onerror="this.remove()">
+        <figcaption class="ptile-cap"><a class="pname" href="https://www.linkedin.com/in/taavethinrikus/" target="_blank" rel="noopener noreferrer">Taavet Hinrikus</a><span class="prole">Partner at Skaala &amp; Plural</span></figcaption>
+      </figure>
+      <figure class="ptile">
+        <img src="assets/rauch.jpg" alt="Hugo Rauch" onerror="this.remove()">
+        <figcaption class="ptile-cap"><a class="pname" href="https://www.linkedin.com/in/hugorauch/" target="_blank" rel="noopener noreferrer">Hugo Rauch</a><span class="prole">Host of New Wave</span></figcaption>
+      </figure>
+      <figure class="ptile">
+        <img src="assets/zatterstrom.jpg" alt="Theo Zätterström" onerror="this.remove()">
+        <figcaption class="ptile-cap"><a class="pname" href="https://www.linkedin.com/in/tzatterstrom/" target="_blank" rel="noopener noreferrer">Theo Zätterström</a><span class="prole">Advisor at Norrsken Evolve</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -491,6 +494,13 @@ document.querySelectorAll('.day').forEach(s=>obs.observe(s));
 /* open on today if we're mid-sprint */
 const todayBtn = btns.find(b=>('day-'+todayISO.slice(8,10))===b.dataset.target && todayISO.slice(0,7)==='2026-09');
 if(todayBtn) todayBtn.click();
+
+/* people tiles: hover reveals the caption on desktop; tap reveals it on
+   touch and leaves it showing (tap again to hide). Taps on the name link
+   pass through to LinkedIn. */
+document.querySelectorAll('.ptile').forEach(t=>{
+  t.addEventListener('click',e=>{ if(e.target.closest('a')) return; t.classList.toggle('show'); });
+});
 </script>
 </body>
 </html>
