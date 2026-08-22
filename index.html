@@ -208,6 +208,8 @@
     .roster-row:first-of-type{border-top:1px solid var(--rule)}
     .roster .c-cat,.roster .c-founders{margin:0}
     .roster .co-url{margin-top:3px}
+    /* hover fill covers company + category only, leaving founders visible & clickable */
+    .roster .co-pop{right:42%}
   }
 </style>
 </head>
@@ -405,6 +407,12 @@ const SPRINT = [
   { date:"2026-09-18", dow:"Thu", title:"Intro Day", sessions:[
     { title:"Intro Day", type:"anchor", start:"10:00", end:"13:00", loc:"Yayaki House (Narva mnt 7b, 10117 Tallinn, Estonia)", blurb:`Welcome to Tallinn, and let's kick off the sprint! 🫶 Today marks the first day of the sprint. On the agenda, we have a light breakfast, introductions, a walk-through of what will happen over the next week, and a first round of getting to know each other and your companies. We will have lunch together before heading out to the bus for the off-site at 1 PM.` },
     { title:"Off-site", type:"anchor", start:"18 Sep, 1 PM", end:"20 Sep, 1 PM", loc:"Uus-Meremäe Nature &amp; Golf Resort", blurb:`A two-night offsite in the Estonian countryside, bringing together the Evolve team and all participating companies. We're spending the weekend somewhere pretty special: the Bolt founders' family-run getaway, for a proper stretch of time together to connect, unwind, and set the tone for the sprint ahead. 💚 More info on the agenda and room distribution on arrival.<br><br>PS! Have your sports clothes with you: there's some running, padel and table tennis waiting! 🏃 🏓 🏅` },
+  ]},
+  { date:"2026-09-19", dow:"Sat", title:"Off-site", sessions:[
+    { title:"At the off-site", loc:"Uus-Meremäe Nature &amp; Golf Resort", blurb:`A full day at the retreat with the whole cohort. See Thursday for the off-site details — more on the agenda and room distribution on arrival.` },
+  ]},
+  { date:"2026-09-20", dow:"Sun", title:"Off-site", sessions:[
+    { title:"Off-site, then travel back to Tallinn", loc:"Uus-Meremäe Nature &amp; Golf Resort", blurb:`Morning at the retreat, then we head back to Tallinn around 1 PM.` },
   ]},
   { date:"2026-09-21", dow:"Mon", title:"Day One", sessions:[
     { title:"Welcome to Workland", type:"anchor", start:"08:30", end:"09:00", loc:"Workland Vabaduse", blurb:`Welcome to Workland and the official kickoff for the Sprint week. 👋 Welcomed in by Eva and Indrek, our amazing hosts and partners for the week. A quick tour of the space and a walk-through of how the days ahead will look.` },
